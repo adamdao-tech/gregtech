@@ -313,10 +313,18 @@ input.addEventListener("input", () => {
   sugTimer = setTimeout(async () => {
     const token = ++sugToken;
     let titles = [];
-    try {
-      const data = await api({ action: "opensearch", search: q, limit: "8", namespace: "0" });
-      titles = data[1] || [];
-    } catch {}
+    const [pre, full] = await Promise.all([
+      api({ action: "opensearch", search: q, limit: "8", namespace: "0" }).catch(() => null),
+      api({ action: "query", list: "search", srsearch: q, srlimit: "8", srprop: "", srnamespace: "0" }).catch(() => null),
+    ]);
+    const nq2 = q.toLowerCase();
+    const fullTitles = (full?.query?.search || []).map((h) => h.title);
+    // nejdřív začátek názvu, pak názvy obsahující výraz, pak ostatní výsledky
+    titles = [...new Set([
+      ...(pre?.[1] || []),
+      ...fullTitles.filter((t) => t.toLowerCase().includes(nq2)),
+      ...fullTitles,
+    ])].slice(0, 8);
     if (token !== sugToken) return;
     suggest.innerHTML =
       titles.map((t) => `<a href="#wiki/${toSlug(t)}">📖 ${esc(t)}</a>`).join("") +
