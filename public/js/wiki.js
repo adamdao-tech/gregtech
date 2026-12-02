@@ -262,9 +262,9 @@ async function showSearch(slug, offset = 0) {
   const local = localHits(q);
   box.innerHTML =
     (local.length
-      ? `<h2>Na téhle wiki</h2><div class="cards">${local
-          .map((x) => `<a class="card" href="#${x.id}"><h4>${esc(x.title)}</h4><p>česky</p></a>`)
-          .join("")}</div>`
+      ? `<p class="local-hits">Na téhle wiki: ${local
+          .map((x) => `<a class="chip" href="#${x.id}">${esc(x.title)}</a>`)
+          .join(" ")}</p>`
       : "") + `<h2>Na GTNH wiki</h2><p class="loading">Hledám…</p>`;
 
   try {
