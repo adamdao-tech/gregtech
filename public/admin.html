@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Admin – přihlášky GTNH</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/"><img src="/favicon.svg" alt=""><span>GTNH wiki<small>administrace</small></span></a>
+  <nav class="topnav">
+    <a href="/">Wiki</a>
+    <a href="/prihlaska">Přihláška</a>
+    <a href="/admin" class="active">Admin</a>
+  </nav>
+</header>
+
+<!-- Přihlášení -->
+<main id="loginView" class="login-box" hidden>
+  <form class="form-section" id="loginForm">
+    <h2>🔒 Admin</h2>
+    <p class="help">Přehled přihlášek a výběr serveru.</p>
+    <div class="field">
+      <label for="password">Heslo</label>
+      <input type="password" id="password" autocomplete="current-password" required>
+    </div>
+    <button class="btn" type="submit" style="width:100%">Přihlásit</button>
+    <div class="form-msg" id="loginMsg" role="alert"></div>
+  </form>
+</main>
+
+<!-- Dashboard -->
+<main id="dashView" class="admin-wrap" hidden>
+  <div class="toolbar" style="justify-content:space-between">
+    <h1 style="margin:0">Přihlášky</h1>
+    <div class="toolbar">
+      <button class="btn ghost small" id="refreshBtn">↻ Obnovit</button>
+      <button class="btn ghost small" id="csvBtn">⬇ Export CSV</button>
+      <button class="btn ghost small" id="logoutBtn">Odhlásit</button>
+    </div>
+  </div>
+
+  <div class="stats" id="stats"></div>
+
+  <div class="panel reco" id="reco"></div>
+
+  <h2>Kdy a jak se hraje</h2>
+  <div class="grid2">
+    <div class="panel"><h3>Kdy hrajeme (počet hráčů)</h3><div id="heat" class="table-wrap" style="border:0;margin:0"></div></div>
+    <div class="panel"><h3>Preferovaný server</h3><div class="bars" id="barHosting"></div></div>
+    <div class="panel"><h3>Ochota přispět měsíčně</h3><div class="bars" id="barBudget"></div></div>
+    <div class="panel"><h3>Běh 24/7</h3><div class="bars" id="barAlways"></div></div>
+    <div class="panel"><h3>Styl hraní</h3><div class="bars" id="barStyle"></div></div>
+    <div class="panel"><h3>Role v týmu</h3><div class="bars" id="barRoles"></div></div>
+    <div class="panel"><h3>Zkušenosti s GTNH</h3><div class="bars" id="barExp"></div></div>
+    <div class="panel"><h3>Hodin týdně</h3><div class="bars" id="barHours"></div></div>
+    <div class="panel"><h3>Vzdělání 🎓</h3><div class="bars" id="barEdu"></div></div>
+  </div>
+
+  <h2>Nábor</h2>
+  <div class="toolbar">
+    <input class="search" id="q" type="search" placeholder="Hledat nick nebo Discord…">
+  </div>
+  <div class="pipeline" id="pipeline"></div>
+  <div id="list"></div>
+</main>
+
+<footer class="site">Admin je chráněný heslem (secret <code>ADMIN_PASSWORD</code> ve Workeru).</footer>
+<script src="/js/admin.js" type="module"></script>
+</body>
+</html>

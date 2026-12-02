@@ -1,0 +1,673 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GT: New Horizons pro začátečníky – česká wiki</title>
+<meta name="description" content="Česká wiki pro začátečníky v modpacku GregTech: New Horizons – instalace, první dny, tiery, Steam, LV, MV, elektřina a hraní na serveru.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="wiki">
+<header class="topbar">
+  <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+  <a class="brand" href="/#uvod"><img src="/favicon.svg" alt=""><span>GTNH wiki<small>pro začátečníky</small></span></a>
+  <nav class="topnav">
+    <a href="/" class="active">Wiki</a>
+    <a href="/prihlaska" class="cta">Přihláška<span class="hide-s"> na server</span></a>
+    <a href="/admin">Admin</a>
+  </nav>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <input class="search" id="search" type="search" placeholder="Hledat ve wiki…" aria-label="Hledat">
+    <div class="nav-group">Začínáme</div>
+    <a class="nav" href="#uvod"><span class="dot" style="background:#d6913f"></span>Úvod a první kroky</a>
+    <a class="nav" href="#instalace"><span class="dot" style="background:#d6913f"></span>Instalace</a>
+    <a class="nav" href="#prvni-dny"><span class="dot" style="background:#d6913f"></span>První dny</a>
+    <a class="nav" href="#ovladani"><span class="dot" style="background:#d6913f"></span>NEI, Quest Book, mapa</a>
+    <a class="nav" href="#tipy"><span class="dot" style="background:#d6913f"></span>Zlatá pravidla</a>
+    <div class="nav-group">Průchod hrou</div>
+    <a class="nav" href="#tiery"><span class="dot" style="background:#9aa5b1"></span>Přehled tierů</a>
+    <a class="nav" href="#stone"><span class="dot" style="background:#8d8d8d"></span>Stone Age</a>
+    <a class="nav" href="#steam"><span class="dot" style="background:#b87333"></span>Steam Age</a>
+    <a class="nav" href="#lv"><span class="dot" style="background:#dcdcdc"></span>LV – Low Voltage</a>
+    <a class="nav" href="#mv"><span class="dot" style="background:#ff9f43"></span>MV – Medium Voltage</a>
+    <a class="nav" href="#dal"><span class="dot" style="background:#f6e05e"></span>Co dál (HV+)</a>
+    <div class="nav-group">Mechaniky</div>
+    <a class="nav" href="#elektrina"><span class="dot" style="background:#5aa9e6"></span>Elektřina a výbuchy</a>
+    <a class="nav" href="#znecisteni"><span class="dot" style="background:#5aa9e6"></span>Znečištění</a>
+    <a class="nav" href="#jidlo"><span class="dot" style="background:#5aa9e6"></span>Jídlo</a>
+    <div class="nav-group">Hrajeme spolu</div>
+    <a class="nav" href="#server"><span class="dot" style="background:#5fbf77"></span>Server a multiplayer</a>
+    <a class="nav" href="#slovnik"><span class="dot" style="background:#5fbf77"></span>Slovníček zkratek</a>
+    <a class="nav" href="/prihlaska"><span class="dot" style="background:#f0b465"></span>→ Vyplnit přihlášku</a>
+  </aside>
+
+  <main class="content" id="content">
+
+<!-- ================================================================ ÚVOD -->
+<section class="page" id="uvod" data-title="Úvod a první kroky">
+  <div class="hero">
+    <div class="kicker">Minecraft 1.7.10 · 15 tierů technologie</div>
+    <h1>GregTech: New Horizons pro začátečníky</h1>
+    <p class="lead">GTNH je jeden z nejtěžších modpacků vůbec. Všechno – i dveře, pochodeň nebo truhla – má upravený recept a postupně se odemyká. Odměnou je obrovský pocit, když postavíš první parní stroj, první elektrickou vysokou pec nebo vystřelíš první raketu.</p>
+    <div class="facts">
+      <span class="chip">🎯 Cíl: postavit Stargate</span>
+      <span class="chip">⏱️ ~1 600 h v týmu / ~2 500 h sólo</span>
+      <span class="chip">📖 Hodně čtení</span>
+      <span class="chip">🤝 Nejlépe se hraje na serveru</span>
+    </div>
+  </div>
+
+  <div class="callout warn">
+    <strong class="t">Nejdůležitější rada celé wiki</strong>
+    Čti <b>Quest Book</b> a <b>rozuměj tomu, co čteš</b>. GTNH ti neřekne, že děláš něco špatně – jen to bude zbytečně pomalé a otravné. Když je něco moc otravné, je to znamení, že máš vylepšit nástroje nebo zautomatizovat.
+  </div>
+
+  <h2>Co dělat na začátku – checklist</h2>
+  <p>Odškrtávej si, co máš hotové. Postup se ukládá v tomhle prohlížeči.</p>
+  <div class="progress"><div id="checkBar"></div></div>
+  <ul class="checklist" id="checklist">
+    <li><label><input type="checkbox" data-id="prism"><span>Nainstaluj <b>Prism Launcher</b> a nejnovější stabilní GTNH s <b>Javou 25</b> (<a href="#instalace">návod</a>).</span></label></li>
+    <li><label><input type="checkbox" data-id="ram"><span>Nastav paměť <b>4–6 GB</b> (min = max).</span></label></li>
+    <li><label><input type="checkbox" data-id="form"><span>Vyplň <a href="/prihlaska">přihlášku</a>, ať víme, jaký server pořídit.</span></label></li>
+    <li><label><input type="checkbox" data-id="quest"><span>Otevři Quest Book a dokonči úvodní kapitolu <i>„And So, It Begins“</i>.</span></label></li>
+    <li><label><input type="checkbox" data-id="torch"><span>Co nejrychleji udělej první úkoly až po <b>pochodně</b> – noci jsou úplně černé.</span></label></li>
+    <li><label><input type="checkbox" data-id="spot"><span>Najdi dobré místo na základnu: rovina, voda, písek a jíl poblíž (<a href="#prvni-dny">jak vybrat</a>).</span></label></li>
+    <li><label><input type="checkbox" data-id="food"><span>Založ první farmu – jídlo je slabé a musíš jíst pestře.</span></label></li>
+    <li><label><input type="checkbox" data-id="mortar"><span>Vyrob <b>Flint Mortar</b> a <b>Soft Mallet</b>.</span></label></li>
+    <li><label><input type="checkbox" data-id="coke"><span>Postav <b>Coke Oven</b> (dřevěné uhlí + kreosot na pochodně).</span></label></li>
+    <li><label><input type="checkbox" data-id="tinkers"><span>Odemkni <b>Tinkers' nástroje</b> a nasaď železnou hlavu krumpáče z questu.</span></label></li>
+    <li><label><input type="checkbox" data-id="ore"><span>Najdi <b>měď a cín</b> (Ore Finder Wand + JourneyMap).</span></label></li>
+    <li><label><input type="checkbox" data-id="gttools"><span>Vyrob GT nástroje: kladivo, pilník, klíč, pila, šroubovák.</span></label></li>
+    <li><label><input type="checkbox" data-id="bronze"><span>Udělej <b>bronz</b> a první <b>Coal Boiler</b> → vítej ve Steam Age!</span></label></li>
+  </ul>
+
+  <h2>Kudy dál</h2>
+  <div class="cards">
+    <a class="card" href="#instalace"><h4>💾 Instalace</h4><p>Prism, Java 25, paměť a první spuštění.</p></a>
+    <a class="card" href="#prvni-dny"><h4>🌙 První dny</h4><p>Jak přežít tmu, hlad a najít místo na základnu.</p></a>
+    <a class="card" href="#tiery"><h4>📈 Tiery</h4><p>Od Stone Age po MAX – kde zrovna jsi.</p></a>
+    <a class="card" href="#server"><h4>🖥️ Server</h4><p>Proč LAN nestačí a co potřebujeme.</p></a>
+  </div>
+
+  <h2>Co GTNH je a není</h2>
+  <ul>
+    <li><b>Je</b> to automatizační modpack. Hra tě odmění, když stavíš infrastrukturu místo ručního grindu.</li>
+    <li><b>Je</b> to tech i magie (Thaumcraft, Blood Magic, Botania), ale i mág potřebuje technickou základnu.</li>
+    <li><b>Není</b> nutné dojít do konce. Většina hráčů Stargate nikdy nepostaví – jde o cestu, ne o cíl. Zábava je v každém tieru.</li>
+    <li><b>Pomáhá</b> zkušenost z jiných modpacků (třeba Nomifactory) – jinak hrozí, že tě pomalý začátek vyhoří.</li>
+  </ul>
+</section>
+
+<!-- ================================================================ INSTALACE -->
+<section class="page" id="instalace" data-title="Instalace">
+  <div class="kicker">Začínáme</div>
+  <h1>Instalace</h1>
+  <p class="lead">Doporučená kombinace: <b>Prism Launcher + Java 25 + nejnovější stabilní verze GTNH</b>. Java 25 je nejoptimalizovanější a nejméně žere paměť.</p>
+
+  <ol class="steps">
+    <li>
+      <h3>Stáhni Prism Launcher</h3>
+      <p>Z <a href="https://prismlauncher.org/download/" target="_blank" rel="noopener">prismlauncher.org</a>. Na Windows ho <b>neinstaluj do složky OneDrive</b>. Přihlas se Microsoft účtem – launcher musí jednou běžet online.</p>
+    </li>
+    <li>
+      <h3>Stáhni modpack</h3>
+      <p>Z <a href="https://www.gtnewhorizons.com/downloads/" target="_blank" rel="noopener">gtnewhorizons.com/downloads</a> vezmi poslední <b>stabilní</b> verzi pro <b>Prism/MMC Java 17–26</b>. Zip <b>nerozbaluj</b>.</p>
+      <figure class="shot"><img src="https://static.wikitide.net/gtnhwiki/thumb/c/c5/Installing-Prism1.png/600px-Installing-Prism1.png" alt="Stažení verze pro Prism" loading="lazy" referrerpolicy="no-referrer" width="600" height="530"><figcaption>Vyber soubor pro Prism/MMC s Javou 17–26. <a href="https://wiki.gtnewhorizons.com/wiki/File:Installing-Prism1.png" target="_blank" rel="noopener">Zdroj: GTNH wiki</a></figcaption></figure>
+    </li>
+    <li>
+      <h3>Přetáhni zip do Prismu</h3>
+      <p>Prostě ho myší pusť do okna Prismu – vytvoří se instance.</p>
+      <figure class="shot"><img src="https://static.wikitide.net/gtnhwiki/thumb/0/08/Installing-Prism2.png/600px-Installing-Prism2.png" alt="Import zipu do Prismu" loading="lazy" referrerpolicy="no-referrer" width="600" height="500"><figcaption><a href="https://wiki.gtnewhorizons.com/wiki/File:Installing-Prism2.png" target="_blank" rel="noopener">Zdroj: GTNH wiki</a></figcaption></figure>
+    </li>
+    <li>
+      <h3>Nastav Javu a paměť</h3>
+      <p>V Prismu: <code>Settings → Java → Installations → Download Java</code> a stáhni Javu 25 (Adoptium; verze 21+ uvidíš po odškrtnutí „Recommended“). Pak nastav <b>Minimum i Maximum memory na 4–6 GB</b>.</p>
+      <p>Pro Javu 25–26 si můžeš do <i>JVM Arguments</i> přidat <code>-XX:+UseCompactObjectHeaders</code> – sníží spotřebu paměti.</p>
+      <figure class="shot"><img src="https://static.wikitide.net/gtnhwiki/thumb/d/d5/Installing-Prism3.png/600px-Installing-Prism3.png" alt="Nastavení Javy v Prismu" loading="lazy" referrerpolicy="no-referrer" width="600" height="395"><figcaption><a href="https://wiki.gtnewhorizons.com/wiki/File:Installing-Prism3.png" target="_blank" rel="noopener">Zdroj: GTNH wiki</a></figcaption></figure>
+    </li>
+    <li>
+      <h3>Spusť a počkej</h3>
+      <p>První start trvá <b>1–2 minuty na silném PC a 4–5 minut na slabším</b>. Když to vypadá, že hra zamrzla, ještě chvíli počkej.</p>
+      <figure class="shot"><img src="https://static.wikitide.net/gtnhwiki/thumb/d/d3/Installing-Prism4.png/600px-Installing-Prism4.png" alt="Spuštění instance" loading="lazy" referrerpolicy="no-referrer" width="600" height="352"><figcaption><a href="https://wiki.gtnewhorizons.com/wiki/File:Installing-Prism4.png" target="_blank" rel="noopener">Zdroj: GTNH wiki</a></figcaption></figure>
+    </li>
+  </ol>
+
+  <div class="callout">
+    <strong class="t">Na serveru musí mít všichni stejnou verzi</strong>
+    Verze GTNH (např. 2.9.x) se musí přesně shodovat mezi všemi hráči a serverem. Javu ani launcher mít stejné nemusíte.
+  </div>
+  <div class="callout warn">
+    <strong class="t">Slabší PC?</strong>
+    Nejvíc pomůže právě Java 25. Dál pomůže snížit render distance, nedávat zbytečně víc než ~6 GB RAM a zvážit, aby server běžel na jiném počítači než hra.
+  </div>
+</section>
+
+<!-- ================================================================ PRVNÍ DNY -->
+<section class="page" id="prvni-dny" data-title="První dny">
+  <div class="kicker">Začínáme</div>
+  <h1>První dny</h1>
+  <p class="lead">Nemáš energii, cestování je pomalé a hlad tě pořád honí. Cíl prvních dnů: přežít, najít dobré místo a dostat se ke kovům.</p>
+
+  <h2>Noc je opravdu tmavá</h2>
+  <ul>
+    <li><b>Gamma je schválně vypnutá</b> a pochodní je ze začátku málo. Úvodní questy prolétni až po pochodně.</li>
+    <li>Jeden z prvních questů dá <b>5 pochodní za dřevo</b> – ber ho.</li>
+    <li>Než budeš mít postel, počítej s tím, že noc přečkáš zazděný v díře.</li>
+    <li><kbd>F7</kbd> zapne overlay osvětlení – žluté křížky = tam se v noci spawnují moby.</li>
+    <li>Jakmile máš postel, spi hned po setmění. <b>Sleeping Bag</b> je přenosná postel, která nemění spawn.</li>
+  </ul>
+
+  <h2>Jak vybrat místo na základnu</h2>
+  <p>Je to nejdůležitější rozhodnutí early game – čím víc postavíš, tím těžší je se stěhovat.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Co hledat</th><th>Proč</th></tr></thead>
+    <tbody>
+      <tr><td>💧 Řeka nebo jezero (60+ bloků vody)</td><td>Nekonečnou vodu dlouho mít nebudeš, u vody je i jíl.</td></tr>
+      <tr><td>🏜️ Písek v dosahu</td><td>Na multibloky a sklo, zpočátku jen ručně z přírody.</td></tr>
+      <tr><td>🟫 Jíl / mesa (hardened clay)</td><td>Smeltery, Bricked Blast Furnace, později hliník v MV.</td></tr>
+      <tr><td>🌲 Hodně dřeva</td><td>Na první tři tiery klidně 7+ stacků (uhlí, papír, truhly).</td></tr>
+      <tr><td>🏘️ Vesnice</td><td>Skvělá základna, ale až když máš postel – jinak vesničany pobijí moby.</td></tr>
+      <tr><td>🛢️ Ropa – ale ne blíž než 8 chunků</td><td>Blesk nebo Infernal moby ji můžou zapálit. Případně ji zastřeš.</td></tr>
+      <tr><td>❌ Vyhni se</td><td>Tainted Land (fialové, šíří se), Hungry Nodes (neviditelné, smrtící), obelisky, poušť a sníh.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Boj a bezpečí</h2>
+  <p>Na blízko většinou umřeš. Vyhýbej se, utíkej, nebo moby „ošál“ (Punji sticky, kaktusy, keře). Neskákej a nesprintuj zbytečně – hlad je skutečný problém, dokud nemáš obnovitelné jídlo.</p>
+
+  <h2>Nástroje na začátek</h2>
+  <p>Vyrob crafting table (štěrk → pazourek), první dřevěné nástroje a hned jak máš pec, <b>moždíř z kamene a pazourku</b> – ušetří ti spoustu štěrku.</p>
+  <div class="gallery">
+    <figure class="shot"><img src="https://static.wikitide.net/gtnhwiki/8/8d/Wood_Soft_Mallet.png" alt="Recept Soft Mallet" loading="lazy" referrerpolicy="no-referrer"><figcaption>Soft Mallet – 6× prkna, 1× klacek. <a href="https://wiki.gtnewhorizons.com/wiki/File:Wood_Soft_Mallet.png" target="_blank" rel="noopener">Zdroj</a></figcaption></figure>
+    <figure class="shot"><img src="https://static.wikitide.net/gtnhwiki/6/63/Flint_Mortar.png" alt="Recept Flint Mortar" loading="lazy" referrerpolicy="no-referrer"><figcaption>Flint Mortar – 5× kámen, 2× pazourek. <a href="https://wiki.gtnewhorizons.com/wiki/File:Flint_Mortar.png" target="_blank" rel="noopener">Zdroj</a></figcaption></figure>
+  </div>
+
+  <h2>Úložiště</h2>
+  <p>Věcí je strašně moc. Udělej si truhly hned a pořádek drž od začátku. Po prvních GT nástrojích přijdou JABBA barely a Storage Drawers, na cesty <b>Forestry batohy</b> (Digger's, Miner's, Forester's, Hunter's).</p>
+</section>
+
+<!-- ================================================================ OVLÁDÁNÍ -->
+<section class="page" id="ovladani" data-title="NEI, Quest Book, mapa">
+  <div class="kicker">Začínáme</div>
+  <h1>NEI, Quest Book a JourneyMap</h1>
+  <p class="lead">Tři nástroje, bez kterých to nepůjde. Nauč se je hned první den.</p>
+
+  <h2>NEI – vyhledávání receptů</h2>
+  <p>Seznam předmětů vpravo a vyhledávání dole v inventáři.</p>
+  <figure class="shot"><img src="https://static.wikitide.net/gtnhwiki/thumb/7/77/NEI_Interface.png/800px-NEI_Interface.png" alt="Rozhraní NEI" loading="lazy" referrerpolicy="no-referrer" width="800" height="479"><figcaption>Vlevo záložky (bookmarks), vpravo seznam předmětů, dole vyhledávání. <a href="https://wiki.gtnewhorizons.com/wiki/File:NEI_Interface.png" target="_blank" rel="noopener">Zdroj: GTNH wiki</a></figcaption></figure>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Klávesa</th><th>Co dělá</th></tr></thead>
+    <tbody>
+      <tr><td><kbd>R</kbd></td><td>Jak předmět vyrobit (recept).</td></tr>
+      <tr><td><kbd>U</kbd></td><td>K čemu se předmět používá.</td></tr>
+      <tr><td><kbd>A</kbd></td><td>Přidat do záložek.</td></tr>
+      <tr><td><kbd>T</kbd></td><td>Ukáže (kouřem) okolní truhly, kde ten předmět máš.</td></tr>
+      <tr><td><kbd>O</kbd></td><td>Skrýt/zobrazit NEI.</td></tr>
+      <tr><td><kbd>Backspace</kbd></td><td>Zpět na předchozí předmět.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout">
+    <strong class="t">Trik: GT nástroje v NEI nenajdeš podle názvu</strong>
+    „Iron Hammer“ nic nenajde. Vyhledej materiál (třeba <b>Iron Ingot</b>) a zmáčkni <kbd>U</kbd>. Dvojklik na vyhledávání ho zbarví žlutě a zvýrazní shody v inventáři i na mapě.
+  </div>
+  <p>Další tipy: u slitin hledej postupně ruční recept (prach) → Mixer → Alloy Smelter → Blast Furnace. Dlouhý seznam receptů v jednom stroji – šipkou doleva skočíš na konec, tam bývá ten základní.</p>
+
+  <h2>Quest Book – tvoje mapa postupu</h2>
+  <figure class="shot float-right"><img src="https://static.wikitide.net/gtnhwiki/3/3b/Quests_main_optional_example.png" alt="Hlavní a vedlejší questy" loading="lazy" referrerpolicy="no-referrer" width="201" height="490"><figcaption>Velké ozdobné ikony = povinné questy. <a href="https://wiki.gtnewhorizons.com/wiki/File:Quests_main_optional_example.png" target="_blank" rel="noopener">Zdroj</a></figcaption></figure>
+  <ul>
+    <li>Každý tier má svou kapitolu. Když nevíš, co dál, najdi <b>velkou ozdobnou ikonu</b> – to je povinný quest.</li>
+    <li>Nemusíš dělat všechny questy. Ale odměny (jídlo, mince, lootbagy) jsou na začátku k nezaplacení.</li>
+    <li><b>Mince šetři</b> – později za ně koupíš věci v kapitole „Coins, Coins, Coins“.</li>
+    <li>„Choice Reward“ = vybíráš jednu odměnu. Jinak dostaneš všechno.</li>
+    <li><b>Crafting Task</b> se počítá jen z věcí vyrobených až po odemčení questu – proto se drž questů pečlivě.</li>
+    <li>Questy se dají sdílet v partě – ale <b>jen na dedikovaném serveru</b>, ne přes LAN (víc v sekci <a href="#server">Server</a>).</li>
+  </ul>
+  <div class="clear"></div>
+
+  <h2>JourneyMap – mapa a žíly rud</h2>
+  <figure class="shot"><img src="https://static.wikitide.net/gtnhwiki/thumb/5/5d/JourneyMapInterface.png/800px-JourneyMapInterface.png" alt="JourneyMap" loading="lazy" referrerpolicy="no-referrer" width="800" height="499"><figcaption><a href="https://wiki.gtnewhorizons.com/wiki/File:JourneyMapInterface.png" target="_blank" rel="noopener">Zdroj: GTNH wiki</a></figcaption></figure>
+  <ul>
+    <li>Rudy jsou v <b>žilách na mřížce</b> – mezi chunky s žílou jsou vždy dva prázdné. Najdeš jednu → posuň se o 3 chunky na další.</li>
+    <li>Mapa má přepínatelnou vrstvu žil – žíla se zaregistruje, když ťukneš do rudy, použiješ Ore Finder Wand nebo Prospector's Scanner.</li>
+    <li>Pozor: registrace žil funguje až <b>200+ bloků od středu světa (0,0)</b> v obou osách.</li>
+    <li>Vytěžené žíly označíš klávesou <kbd>Delete</kbd> (křížek). Waypointy sdílíš tlačítkem <b>Share</b>.</li>
+  </ul>
+  <figure class="shot"><img src="https://static.wikitide.net/gtnhwiki/thumb/c/c0/IGI_ore_chunk.png/250px-IGI_ore_chunk.png" alt="Upozornění na chunk s žílou" loading="lazy" referrerpolicy="no-referrer" width="250" height="36"><figcaption>Tenhle text vlevo nahoře znamená, že stojíš v chunku s žílou. <a href="https://wiki.gtnewhorizons.com/wiki/File:IGI_ore_chunk.png" target="_blank" rel="noopener">Zdroj</a></figcaption></figure>
+</section>
+
+<!-- ================================================================ TIPY -->
+<section class="page" id="tipy" data-title="Zlatá pravidla">
+  <div class="kicker">Začínáme</div>
+  <h1>Zlatá pravidla GTNH</h1>
+
+  <ol class="steps">
+    <li><h3>Otravné = upgraduj</h3><p>Když je něco nepřiměřeně pomalé nebo drahé, neprogrinduj to. Hledání krav trvá dlouho? Udělej ohradu a nachov jich 30. Bricked Blast Furnace dělá ocel pomalu? Postav jich víc.</p></li>
+    <li><h3>„Potřebuješ jeden – udělej stack. Potřebuješ stack – zautomatizuj.“</h3><p>Craftuj v dávkách (šrouby, desky, moždíře). Mezi „ručně“ a „plně automaticky“ je spousta mezikroků – i hopper a velká truhla u jednoho stroje je obrovský rozdíl.</p></li>
+    <li><h3>Nekoukej jen na první recept</h3><p>Pravidelně kontroluj, jestli s novým strojem nemáš lepší recept – i na podsoučástky. Assembler má levnější verzi i obyčejné truhly.</p></li>
+    <li><h3>Dělej víc věcí najednou</h3><p>Zatímco se zpracovávají rudy, čti Quest Book, craftuj nebo stav.</p></li>
+    <li><h3>Chunkloaduj základnu</h3><p>Ať stroje jedou, i když jsi na výpravě. V ServerUtilities je chunkloading ve výchozím stavu vypnutý – je potřeba ho zapnout.</p></li>
+    <li><h3>Neženeš se za AE2</h3><p>Automatické hledání a crafting (Applied Energistics 2) je až v EV. Do té doby drž pořádek ručně.</p></li>
+  </ol>
+
+  <h2>Vychytávky, které se hodí</h2>
+  <div class="gallery square" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr))">
+    <figure class="shot"><img src="https://static.wikitide.net/gtnhwiki/thumb/5/52/Hopper_Coke_Oven.png/250px-Hopper_Coke_Oven.png" alt="Coke Oven s hoppery" loading="lazy" referrerpolicy="no-referrer"><figcaption>Hopper nad i pod Coke Oven = poloautomat. <a href="https://wiki.gtnewhorizons.com/wiki/File:Hopper_Coke_Oven.png" target="_blank" rel="noopener">Zdroj</a></figcaption></figure>
+  </div>
+  <ul>
+    <li><b>Crafting Station</b> (po železe) si sáhne do sousední truhly a umí si recept naplnit přes NEI.</li>
+    <li><b>Forestry Worktable</b> si pamatuje 9 receptů. Pozor – rozbitím se recepty smažou.</li>
+    <li><b>Kůň + sedlo</b> je překvapivě užitečný na cestování. Později <b>Hang Glider</b> (po Bricked Blast Furnace).</li>
+    <li>Žebříky stačí na každý druhý blok (1.7.10).</li>
+    <li>NEI občas „lže“ u množství vanilla surovin ve strojích – když recept nejede, zkus dát větší stack.</li>
+  </ul>
+</section>
+
+<!-- ================================================================ TIERY -->
+<section class="page" id="tiery" data-title="Přehled tierů">
+  <div class="kicker">Průchod hrou</div>
+  <h1>Přehled tierů</h1>
+  <p class="lead">Od LV výš má každý tier <b>4× vyšší napětí</b> než předchozí. Každý tier má v Quest Booku vlastní kapitolu.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Tier</th><th>Napětí (EU/t)</th><th>Hlavní materiál</th><th>Co přináší</th></tr></thead>
+    <tbody>
+      <tr><td><span class="tier t-stone">Stone</span></td><td class="num">–</td><td>Bronz</td><td>Měď, cín, železo, Smeltery, GT nástroje</td></tr>
+      <tr><td><span class="tier t-steam">Steam</span></td><td class="num">–</td><td>Bronz</td><td>Kotle, parní stroje, ocel, kaučuk, Nether</td></tr>
+      <tr><td><span class="tier t-lv">LV</span></td><td class="num">32</td><td>Ocel</td><td>Elektřina, ropa, polyethylen, Twilight Forest</td></tr>
+      <tr><td><span class="tier t-mv">MV</span></td><td class="num">128</td><td>Hliník</td><td>Elektrolýza, nerezová ocel, Thaumcraft</td></tr>
+      <tr><td><span class="tier t-hv">HV</span></td><td class="num">512</td><td>Nerezová ocel</td><td>Titan, první raketa, The End</td></tr>
+      <tr><td><span class="tier t-ev">EV</span></td><td class="num">2 048</td><td>Titan</td><td>Wolfram, platina, <b>AE2</b>, jaderné reaktory</td></tr>
+      <tr><td><span class="tier t-iv">IV</span></td><td class="num">8 192</td><td>Tungstensteel</td><td>Assembly Line, naquadah</td></tr>
+      <tr><td><span class="tier t-luv">LuV</span></td><td class="num">32 768</td><td>Rhodium-Plated Palladium</td><td>Fúzní reaktor</td></tr>
+      <tr><td><span class="tier t-zpm">ZPM</span></td><td class="num">131 072</td><td>Iridium</td><td>Tritanium, Void Miner</td></tr>
+      <tr><td><span class="tier t-uv">UV</span></td><td class="num">524 288</td><td>Osmium</td><td>Space Elevator, kvantové počítače</td></tr>
+      <tr><td><span class="tier t-uhv">UHV</span></td><td class="num">≈ 2,1 M</td><td>Neutronium</td><td>Mothership</td></tr>
+      <tr><td><span class="tier t-uev">UEV</span></td><td class="num">≈ 8,4 M</td><td>Bedrockium</td><td>Plasma Forge</td></tr>
+      <tr><td><span class="tier t-uiv">UIV</span></td><td class="num">≈ 33,5 M</td><td>Black Plutonium</td><td>Deep Dark, Forge of the Gods</td></tr>
+      <tr><td><span class="tier t-umv">UMV</span></td><td class="num">≈ 134 M</td><td>SpaceTime</td><td>Eye of Harmony</td></tr>
+      <tr><td><span class="tier t-uxv">UXV</span></td><td class="num">≈ 537 M</td><td>Star Matter</td><td><b>Stargate</b> 🏁</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout">
+    <strong class="t">Pro nás je zatím důležité Stone → MV</strong>
+    Tahle wiki se soustředí na začátek. Pro vyšší tiery koukni na <a href="https://wiki.gtnewhorizons.com/wiki/Main_Page" target="_blank" rel="noopener">oficiální GTNH wiki</a> – každý tier tam má vlastního průvodce.
+  </div>
+</section>
+
+<!-- ================================================================ STONE -->
+<section class="page" id="stone" data-title="Stone Age">
+  <div class="kicker"><span class="tier t-stone">Stone</span> &nbsp;Průchod hrou</div>
+  <h1>Stone Age</h1>
+  <p class="lead">Cíl: první kovy, GT nástroje a nakonec <b>bronz</b>, který otevře Steam Age.</p>
+
+  <h2>Postup</h2>
+  <ol>
+    <li>Domov – bezpečné místo k přežití</li>
+    <li>Základní farmy – ať neumřeš hlady</li>
+    <li><b>Coke Oven</b> – dřevěné uhlí</li>
+    <li><b>Tinkers' nástroje</b></li>
+    <li>Průzkum a těžba</li>
+    <li><b>Smeltery</b></li>
+    <li>Železné GT nástroje</li>
+    <li><b>Bronz</b> → Steam Age</li>
+  </ol>
+
+  <h2>Coke Oven</h2>
+  <figure class="shot float-right"><img src="https://static.wikitide.net/gtnhwiki/thumb/c/c7/CokeOven.png/200px-CokeOven.png" alt="Postavená Coke Oven" loading="lazy" referrerpolicy="no-referrer" width="200" height="200"><figcaption>3×3×3 multiblok s prázdným středem. <a href="https://wiki.gtnewhorizons.com/wiki/File:CokeOven.png" target="_blank" rel="noopener">Zdroj</a></figcaption></figure>
+  <p>Jediný způsob, jak na začátku dělat <b>dřevěné uhlí</b> ze dřeva. Vedlejší produkt <b>kreosot</b> je skvělý: kbelík kreosotu upeče 32 věcí (4× víc než uhlí) a s vlnou a klacky z něj uděláš hodně pochodní.</p>
+  <p>Na stavbu potřebuješ hodně písku a jílu → cihly. Dělej to u vody, ať neběháš pro kbelíky. Později budeš chtít Coke Oven víc kvůli Bricked Blast Furnace.</p>
+  <div class="clear"></div>
+
+  <h2>Tinkers' Construct nástroje</h2>
+  <p>Přejdi na ně co nejdřív. Dají se opravovat materiálem hlavy, sbírají zkušenosti a odemykají modifikátory (rychlost, štěstí, odolnost…). Quest Book ti dá <b>železnou hlavu krumpáče</b> – nasaď ji, až budeš mít přístup k železu na opravy.</p>
+  <p>Questy k odemčení: <i>Basic Processing → Clay: The Gathering → Macerator v0.1 Alpha → Something to Carry Liquids → Book Parts → Tinker-Time</i>.</p>
+
+  <h2>Průzkum a těžba</h2>
+  <figure class="shot float-right"><img src="https://static.wikitide.net/gtnhwiki/a/aa/Ore_Finder.png" alt="Ore Finder Wand" loading="lazy" referrerpolicy="no-referrer" width="148" height="138"><figcaption>Ore Finder Wand – vyrob ho co nejdřív. <a href="https://wiki.gtnewhorizons.com/wiki/File:Ore_Finder.png" target="_blank" rel="noopener">Zdroj</a></figcaption></figure>
+  <ul>
+    <li><b>Měď a cín</b> jsou první suroviny, které budeš cíleně hledat. Spousta hráčů kočuje, dokud je nenajde.</li>
+    <li><b>Cín</b> je vzácnější – hledej <b>Cassiterite</b> (Y 80–200, hory a mesy) nebo Cassiterite Sand (Y 50–60).</li>
+    <li>Měď je i v Malachitu a Chalcopyritu.</li>
+    <li>Do Steam Age se hodí znát i Redstone, Calcite, zlato a sádrovec.</li>
+    <li>NEI má modul s žílami rud – složení, hloubka, svět, vzácnost.</li>
+    <li><b>Small Ores</b> (jednotlivé bloky „Small …“) jsou nápověda, že poblíž je žíla.</li>
+  </ul>
+  <div class="clear"></div>
+
+  <h2>Smeltery</h2>
+  <figure class="shot float-right"><img src="https://static.wikitide.net/gtnhwiki/thumb/c/c9/Smeltery.png/248px-Smeltery.png" alt="Smeltery" loading="lazy" referrerpolicy="no-referrer" width="248" height="248"><figcaption><a href="https://wiki.gtnewhorizons.com/wiki/File:Smeltery.png" target="_blank" rel="noopener">Zdroj: GTNH wiki</a></figcaption></figure>
+  <p>Proto všechen ten jíl, písek a štěrk – z nich je Grout. Udělej si u vody „pracovní tábor“ s Crafting Station (pamatuje si obsah).</p>
+  <div class="callout warn"><strong class="t">Smeltery v GTNH nezdvojuje rudy</strong>To umí až Macerator ve Steam Age.</div>
+  <div class="clear"></div>
+
+  <h2>Železné GT nástroje</h2>
+  <p>Kladivo, pilník, klíč, pila, šroubovák a štípačky odemknou spoustu receptů. Budeš je používat pořád, dokud nebudeš mít Assembler – nauč se recepty nebo si je ulož do Forestry Worktable.</p>
+  <div class="gallery">
+    <figure class="shot"><img src="https://static.wikitide.net/gtnhwiki/0/0a/Iron_Hammer.png" alt="Kladivo" loading="lazy" referrerpolicy="no-referrer"><figcaption>Hammer – 6× ingot, klacek</figcaption></figure>
+    <figure class="shot"><img src="https://static.wikitide.net/gtnhwiki/7/75/Iron_File.png" alt="Pilník" loading="lazy" referrerpolicy="no-referrer"><figcaption>File – 2× deska, klacek</figcaption></figure>
+    <figure class="shot"><img src="https://static.wikitide.net/gtnhwiki/d/d5/Iron_Wrench.png" alt="Klíč" loading="lazy" referrerpolicy="no-referrer"><figcaption>Wrench – 6× ingot, kladivo</figcaption></figure>
+    <figure class="shot"><img src="https://static.wikitide.net/gtnhwiki/1/16/Iron_Saw.png" alt="Pila" loading="lazy" referrerpolicy="no-referrer"><figcaption>Saw – Saw Blade, klacek</figcaption></figure>
+    <figure class="shot"><img src="https://static.wikitide.net/gtnhwiki/f/f6/Iron_Screwdriver.png" alt="Šroubovák" loading="lazy" referrerpolicy="no-referrer"><figcaption>Screwdriver – 2× tyč, klacek, kladivo, pilník</figcaption></figure>
+    <figure class="shot"><img src="https://static.wikitide.net/gtnhwiki/1/1c/Iron_WireCutter.png" alt="Štípačky" loading="lazy" referrerpolicy="no-referrer"><figcaption>Wire Cutter – 3× deska, 2× tyč, šroub…</figcaption></figure>
+  </div>
+  <p style="font-size:.85rem;color:var(--muted)">Obrázky receptů: <a href="https://wiki.gtnewhorizons.com/wiki/Stone_Age" target="_blank" rel="noopener" style="color:inherit">GTNH wiki – Stone Age</a>. Deska = 2× ingot + kladivo.</p>
+
+  <h2>Bronz</h2>
+  <p>Slitina <b>3 mědi : 1 cínu</b>. Prach smícháš v crafting gridu, nebo slitinu uděláš ve Smeltery. S bronzem postavíš <b>Coal Boiler</b> a jsi ve Steam Age.</p>
+</section>
+
+<!-- ================================================================ STEAM -->
+<section class="page" id="steam" data-title="Steam Age">
+  <div class="kicker"><span class="tier t-steam">Steam</span> &nbsp;Průchod hrou</div>
+  <h1>Steam Age</h1>
+  <p class="lead">Naučíš se stavět infrastrukturu. Cíl: vyrobit první <b>Electronic Circuit</b> → Steam Turbine → LV.</p>
+
+  <div class="callout bad">
+    <strong class="t">Dvě pravidla, která ti zachrání základnu</strong>
+    <ol style="margin:.3rem 0 0">
+      <li><b>Nikdy nevedi páru dřevěnými trubkami.</b> Prosakují, vybuchnou a zapálí okolí. Na vodu jsou OK, na páru bronz.</li>
+      <li><b>Nikdy nedolévej vodu do vyschlého rozpáleného kotle.</b> Okamžitě vybuchne i se stroji okolo. Kotel musí mít stálý přívod vody.</li>
+    </ol>
+  </div>
+  <figure class="shot"><img src="https://static.wikitide.net/gtnhwiki/thumb/0/04/ExplodingSteamPipes.gif/250px-ExplodingSteamPipes.gif" alt="Vybuchující dřevěná trubka s párou" loading="lazy" referrerpolicy="no-referrer" width="250" height="250"><figcaption>Takhle dopadne dřevěná trubka s párou. <a href="https://wiki.gtnewhorizons.com/wiki/File:ExplodingSteamPipes.gif" target="_blank" rel="noopener">Zdroj</a></figcaption></figure>
+
+  <h2>Kotle</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Kotel</th><th>Pára</th><th>Poznámka</th></tr></thead>
+    <tbody>
+      <tr><td>Coal Boiler</td><td class="num">6 L/t</td><td>První kotel, jakékoliv uhlí (ne bloky).</td></tr>
+      <tr><td>High Pressure Coal Boiler</td><td class="num">15 L/t</td><td>Pálí 2× rychleji.</td></tr>
+      <tr><td>Solar Boiler</td><td class="num">až 6 L/t</td><td>Bez paliva, potřebuje oblohu. Po ~3,5 h reálného času slábne – klíčem sundat a položit znovu.</td></tr>
+      <tr><td>HP Solar Boiler</td><td class="num">18 L/t</td><td>3× víc než obyčejný.</td></tr>
+      <tr><td>HP Lava Boiler</td><td class="num">30 L/t</td><td>Nejefektivnější singleblock, ale stojí 15 oceli a potřebuje lávu.</td></tr>
+      <tr><td>Railcraft Boiler</td><td class="num">hodně</td><td>Multiblok, když chceš na páře zůstat i v LV.</td></tr>
+    </tbody>
+  </table></div>
+  <p>Užitečné převody: <b>1 L vody = 160 L páry</b>, stroje berou <b>2 L páry na 1 EU</b>, 1 tick = 1/20 s (6 L/t = 120 L/s).</p>
+  <div class="gallery" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr))">
+    <figure class="shot"><img src="https://static.wikitide.net/gtnhwiki/3/3d/Gregtech_Boiler_Simple.jpg" alt="Jednoduché zapojení kotlů" loading="lazy" referrerpolicy="no-referrer"><figcaption>Základní sestava s HP kotli. <a href="https://wiki.gtnewhorizons.com/wiki/File:Gregtech_Boiler_Simple.jpg" target="_blank" rel="noopener">Zdroj</a></figcaption></figure>
+    <figure class="shot"><img src="https://static.wikitide.net/gtnhwiki/thumb/e/e2/SteamSetupNoWaterPipes.jpg/800px-SteamSetupNoWaterPipes.jpg" alt="Water Tank, kotle a stroje" loading="lazy" referrerpolicy="no-referrer"><figcaption>Water Tank → kotle → stroje. <a href="https://wiki.gtnewhorizons.com/wiki/File:SteamSetupNoWaterPipes.jpg" target="_blank" rel="noopener">Zdroj</a></figcaption></figure>
+  </div>
+
+  <h2>Parní stroje</h2>
+  <p>Aby stroj jel, potřebuje vstup, místo na výstup, páru a <b>volný výfuk</b> (šedý čtverec musí mířit do vzduchu; otočíš ho klíčem). Stroje samy nic netahají ani nevyhazují – použij hoppery. Z přední strany nejde vstup ani výstup.</p>
+  <div class="gallery square">
+    <figure class="shot"><img src="https://static.wikitide.net/gtnhwiki/a/a7/SmallCoalBoiler.png" alt="Small Coal Boiler" loading="lazy" referrerpolicy="no-referrer"><figcaption>Coal Boiler</figcaption></figure>
+    <figure class="shot"><img src="https://static.wikitide.net/gtnhwiki/4/49/SteamForgeHammer-T1.png" alt="Forge Hammer" loading="lazy" referrerpolicy="no-referrer"><figcaption>Forge Hammer – priorita!</figcaption></figure>
+    <figure class="shot"><img src="https://static.wikitide.net/gtnhwiki/5/5d/SteamMacerator-T1.png" alt="Macerator" loading="lazy" referrerpolicy="no-referrer"><figcaption>Macerator – zdvojuje rudy</figcaption></figure>
+    <figure class="shot"><img src="https://static.wikitide.net/gtnhwiki/5/5c/SteamAlloySmelter-T1.png" alt="Alloy Smelter" loading="lazy" referrerpolicy="no-referrer"><figcaption>Alloy Smelter – 4 bronzy místo 3</figcaption></figure>
+  </div>
+  <ul>
+    <li><b>Forge Hammer</b> – udělej ho co nejdřív: <b>2 desky ze 3 ingotů</b> (místo 1 ze 2 ručně). Desek budeš potřebovat stovky.</li>
+    <li><b>Macerator</b> – ruda → 2+ drcené rudy. Pomalý, proto později multiblok <b>Steam Grinder</b>.</li>
+    <li><b>Alloy Smelter</b> – slitiny a lisování do forem. Hodně žere páru (Red Alloy až 32 L/t).</li>
+    <li><b>Extractor</b> – kaučuk z pryskyřice. <b>Compressor</b> – pomalý, nahraď multiblokem Steam Squasher.</li>
+    <li>Každý stroj má <b>High Pressure</b> verzi: 2× rychlejší, ale 2× rychleji bere páru.</li>
+    <li>Multibloky (Steam Grinder, Squasher, Hearth, Fuser…) dělají 8 receptů naráz za 65 % páry – v LV jsou díky Assembleru a Benderu výrazně levnější.</li>
+  </ul>
+  <p>Zásobník páry: nejdřív velké bronzové trubky, později <b>Railcraft Tank</b> (stovky kbelíků páry).</p>
+
+  <h2>Bricked Blast Furnace – ocel</h2>
+  <figure class="shot float-right"><img src="https://static.wikitide.net/gtnhwiki/thumb/d/de/BBF.png/248px-BBF.png" alt="Bricked Blast Furnace" loading="lazy" referrerpolicy="no-referrer" width="248" height="248"><figcaption><a href="https://wiki.gtnewhorizons.com/wiki/File:BBF.png" target="_blank" rel="noopener">Zdroj: GTNH wiki</a></figcaption></figure>
+  <p>Ze železa a uhlí dělá <b>ocel</b>. Je pomalá – když ti ocel dochází, postav jich víc (můžou sdílet stěny). Pozor, hodně znečišťuje. S ocelí přijde Obzinite → Tinkers' Tool Forge s <b>Lumberaxe</b> (pokácí celý strom) a <b>Hammerem</b> (těží 3×3).</p>
+  <div class="clear"></div>
+</section>
+
+<!-- ================================================================ LV -->
+<section class="page" id="lv" data-title="LV – Low Voltage">
+  <div class="kicker"><span class="tier t-lv">LV</span> &nbsp;Průchod hrou</div>
+  <h1>LV – Low Voltage</h1>
+  <p class="lead">První elektrický tier: <b>32 V</b>. Víc specializovaných strojů, ale i nová nebezpečí.</p>
+
+  <h2>Cíle v LV</h2>
+  <ul>
+    <li>Craftovat Electronic Circuits v dávkách.</li>
+    <li>LV součástky: motor, píst, pumpa, robotická ruka, senzor, emitor.</li>
+    <li>Stroje: <b>Bending Machine</b> a <b>Wiremill</b> (priorita), Lathe, Assembler, Electrolyzer, Chemical Reactor, Fluid Extractor…</li>
+    <li>Lithium a olovo na baterie, <b>ropa</b> na polyethylen a Light Fuel.</li>
+    <li>Lepší výroba energie a Good Circuits.</li>
+    <li><b>Electric Blast Furnace</b> + nástroje na údržbu → hliník.</li>
+    <li>Vedlejší: návštěva <b>Twilight Forest</b> (olovo, stříbro, kryolit), batohy, Hang Glider, magnet.</li>
+  </ul>
+
+  <h2>GT elektrické stroje</h2>
+  <figure class="shot"><img src="https://static.wikitide.net/gtnhwiki/thumb/4/42/Gregtech_Machines_Gui_Simple.jpg/250px-Gregtech_Machines_Gui_Simple.jpg" alt="GUI stroje s tlačítky auto-výstupu" loading="lazy" referrerpolicy="no-referrer" width="250" height="122"><figcaption>Vlevo dole tlačítka automatického výstupu (kapaliny / předměty). <a href="https://wiki.gtnewhorizons.com/wiki/File:Gregtech_Machines_Gui_Simple.jpg" target="_blank" rel="noopener">Zdroj</a></figcaption></figure>
+  <ul>
+    <li>Výfuk nahradil <b>automatický výstup</b> – zapneš v GUI vlevo dole, stranu nastavíš klíčem.</li>
+    <li>Recepty jsou vázané na napětí – NEI ukazuje, jaký tier recept potřebuje. LV stroj neudělá MV recept.</li>
+    <li>Stroje berou max. 2 A. Když dojde energie, recept se resetuje (suroviny se neztratí). Soft Mallet stroj dočasně vypne.</li>
+  </ul>
+  <figure class="shot"><img src="https://static.wikitide.net/gtnhwiki/thumb/e/e0/Gregtech_Machines_ClayDust_Simple.jpg/250px-Gregtech_Machines_ClayDust_Simple.jpg" alt="Recept vyžadující MV" loading="lazy" referrerpolicy="no-referrer" width="250" height="169"><figcaption>Elektrolýza jílu na hliník chce 120 EU/t = MV. V LV to nepůjde. <a href="https://wiki.gtnewhorizons.com/wiki/File:Gregtech_Machines_ClayDust_Simple.jpg" target="_blank" rel="noopener">Zdroj</a></figcaption></figure>
+
+  <h2>Electric Blast Furnace (EBF)</h2>
+  <figure class="shot float-right"><img src="https://static.wikitide.net/gtnhwiki/thumb/4/4c/EBF.png/248px-EBF.png" alt="Electric Blast Furnace" loading="lazy" referrerpolicy="no-referrer" width="248" height="248"><figcaption><a href="https://wiki.gtnewhorizons.com/wiki/File:EBF.png" target="_blank" rel="noopener">Zdroj: GTNH wiki</a></figcaption></figure>
+  <p>Klíčový multiblok konce LV. Potřebuje minimálně <b>4 A LV</b>. Odemkne hliník a výrazně zlevní ocel – pak se vyplatí upgradovat parní multibloky na ocelové.</p>
+  <p>Do MV potřebuješ 3 suroviny: <b>Gallium</b> (elektrolýza Sphaleritu), <b>Arsen</b> (Cobaltite v EBF) a <b>hliník</b> (ideálně 10 Alumina + 5 kryolitu → 4 ingoty).</p>
+  <div class="clear"></div>
+
+  <h2>Pára v LV nekončí</h2>
+  <p>LV umožní plně automatizovat páru: Crop Manager + bonsaje na dřevo, Railcraft kotle zlevní. Olovo z Twilight Forest → <b>Potin</b> trubky s mnohem větší propustností.</p>
+  <p>Detaily k elektřině, kabelům a výbuchům najdeš v sekci <a href="#elektrina">Elektřina a výbuchy</a>.</p>
+</section>
+
+<!-- ================================================================ MV -->
+<section class="page" id="mv" data-title="MV – Medium Voltage">
+  <div class="kicker"><span class="tier t-mv">MV</span> &nbsp;Průchod hrou</div>
+  <h1>MV – Medium Voltage</h1>
+  <p class="lead"><b>128 V</b>. Málo nových mechanik, ale hodně rozšiřuje to, co znáš z LV.</p>
+
+  <h2>Cíle v MV</h2>
+  <ul>
+    <li><b>Electrolyzer</b> – rozkládá suroviny na prvky: hliník, kyslík, křemík.</li>
+    <li>Upgrade LV strojů na MV (Arc Furnace, Assembler, Circuit Assembler, Chemical Reactor, Cutting Machine, Extruder, Laser Engraver…).</li>
+    <li><b>Diesel</b> místo Light Fuel (MV Mixer).</li>
+    <li>Linka na <b>Solar Grade Silicon</b> a hodně <b>polyethylenu</b> – ideálně automaticky.</li>
+    <li>EBF s <b>Kanthal</b> cívkami.</li>
+    <li>Chrom a mangan na <b>nerezovou ocel</b> – v HV jí spotřebuješ obrovské množství.</li>
+    <li>Vedlejší: boss <b>Naga</b> v Twilight Forest (odemkne Thaumcraft), Good Miner, EnderIO conduity, včely, IC2 plodiny.</li>
+  </ul>
+
+  <h2>Transformátory</h2>
+  <figure class="shot"><img src="https://static.wikitide.net/gtnhwiki/thumb/e/ea/Gregtech_Machines_Transformer.jpg/250px-Gregtech_Machines_Transformer.jpg" alt="Transformátor" loading="lazy" referrerpolicy="no-referrer" width="250" height="197"><figcaption>Velké kolečko = strana s vyšším napětím. <a href="https://wiki.gtnewhorizons.com/wiki/File:Gregtech_Machines_Transformer.jpg" target="_blank" rel="noopener">Zdroj</a></figcaption></figure>
+  <ul>
+    <li>Výchozí režim (step-down): <b>1 A vyššího tieru → 4 A nižšího</b> (1 A MV → 4 A LV).</li>
+    <li>Soft Mallet přepne na step-up (4 A LV → 1 A MV).</li>
+    <li><b>Nikdy nepřepínej transformátor pod proudem</b> – vybuchne. Nejdřív odpoj kabely.</li>
+    <li>Odděl LV a MV místnosti, používej jiné kabely nebo je obarvi.</li>
+  </ul>
+
+  <h2>Tři hlavní cíle MV</h2>
+  <ol>
+    <li><b>Nerezová ocel</b> – chrom + mangan + železo + nikl.</li>
+    <li><b>Polyethylen</b> polo/plně automaticky (z ropy, Pyrolyse Oven nebo biopaliv).</li>
+    <li><b>HV obvody</b> – integrované obvody a tranzistory (proto Solar Grade Silicon).</li>
+  </ol>
+  <div class="callout warn">
+    <strong class="t">„Tahle hra nemá křivku obtížnosti, má útes.“</strong>
+    HV nebude jednodušší. Počítej s tím, že první HV obvody budeš chvíli vymýšlet – to je normální.
+  </div>
+</section>
+
+<!-- ================================================================ DÁL -->
+<section class="page" id="dal" data-title="Co dál (HV+)">
+  <div class="kicker">Průchod hrou</div>
+  <h1>Co dál – HV a výš</h1>
+  <p class="lead">Od HV se hra hodně rozvětví. Krátký přehled, na co se těšit:</p>
+  <div class="cards">
+    <div class="card"><h4><span class="tier t-hv">HV</span></h4><p>Titan, Cleanroom, Distillation Tower, Vacuum Freezer, první raketa na Měsíc, The End.</p></div>
+    <div class="card"><h4><span class="tier t-ev">EV</span></h4><p><b>Applied Energistics 2</b> – konečně automatický sklad a crafting. Platinová linka, jaderné reaktory.</p></div>
+    <div class="card"><h4><span class="tier t-iv">IV</span></h4><p>Assembly Line a desítky průmyslových multibloků.</p></div>
+    <div class="card"><h4><span class="tier t-luv">LuV+</span></h4><p>Fúze, vesmír, a na úplném konci <b>Stargate</b>.</p></div>
+  </div>
+  <p>Podrobné průvodce každým tierem najdeš na <a href="https://wiki.gtnewhorizons.com/wiki/Main_Page" target="_blank" rel="noopener">oficiální wiki</a>.</p>
+</section>
+
+<!-- ================================================================ ELEKTŘINA -->
+<section class="page" id="elektrina" data-title="Elektřina a výbuchy">
+  <div class="kicker">Mechaniky</div>
+  <h1>Elektřina a výbuchy</h1>
+  <p class="lead">GT energie má <b>napětí (V)</b> a <b>proud (A)</b>. LV generátor dává 32 V v 1 A. Čtyři LV generátory na jednom kabelu = 4 A po 32 V – to <b>není</b> MV.</p>
+
+  <h2>Kabely</h2>
+  <ul>
+    <li>Číslo u kabelu (1×, 2×, 4×…) = maximální proud. Kabel by měl unést tolik A, kolik máš generátorů/baterií.</li>
+    <li>Kabely ztrácejí napětí po délce: 1× Tin Cable ztratí 1 V na blok. Po 10 blocích z 32 V zbude 22 V → drž kabely krátké.</li>
+    <li><b>Nikdy nepoužívej holý drát</b> (wire) na připojení strojů – ztrácí víc, dává rány a v dešti hoří.</li>
+    <li>Bezztrátové kabely jsou až s Redstone Alloy a EBF.</li>
+  </ul>
+
+  <h2>Battery Buffer</h2>
+  <p>Ukládá energii (5 % ztráta). Sám nic neuloží – musíš do něj dát baterie stejného tieru. Každá baterie = +1 A výstupu, takže na kabel pozor.</p>
+
+  <h2>Co vybuchne</h2>
+  <div class="callout bad">
+    <ul style="margin:0">
+      <li>🌧️ <b>Déšť</b> na blocích vedle stroje → stroj vybuchne. Všechno pod střechu! Voda vedle stroje je v pohodě.</li>
+      <li>🔥 <b>Oheň</b> vedle stroje → výbuch (a řetězová reakce).</li>
+      <li>⚡ <b>Vyšší napětí</b>, než stroj snese → výbuch. MV do LV stroje = boom.</li>
+      <li>🔌 Víc A nebo V, než kabel unese → kabel shoří.</li>
+      <li>🔁 Přepnutí transformátoru pod proudem → výbuch.</li>
+    </ul>
+  </div>
+  <p>Nižší napětí, než stroj chce, je bezpečné. Stroj si bere jen tolik A, kolik potřebuje – přebytečné ampéry na kabelu nevadí, pokud je kabel unese.</p>
+
+  <h2>Jiné mody</h2>
+  <p>GT kabely napájí stroje skoro ze všech modů (IC2, EnderIO, Forestry, Railcraft…). Na síti musí být aspoň jeden GT stroj (stačí Machine Hull). IC2 generátor → GT přes transformátor ve step-down režimu.</p>
+</section>
+
+<!-- ================================================================ ZNEČIŠTĚNÍ -->
+<section class="page" id="znecisteni" data-title="Znečištění">
+  <div class="kicker">Mechaniky</div>
+  <h1>Znečištění (Pollution)</h1>
+  <p class="lead">Spousta strojů znečišťuje – kotle, Bricked Blast Furnace, Coke Oven… Když to přeženeš, přijdou debuffy, umírající rostliny a poškozené bloky.</p>
+  <div class="gallery" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr))">
+    <figure class="shot"><img src="https://static.wikitide.net/gtnhwiki/thumb/2/22/Polluted_Area.jpg/250px-Polluted_Area.jpg" alt="Znečištěná oblast" loading="lazy" referrerpolicy="no-referrer"><figcaption>Znečištěno – šedá mlha. <a href="https://wiki.gtnewhorizons.com/wiki/File:Polluted_Area.jpg" target="_blank" rel="noopener">Zdroj</a></figcaption></figure>
+    <figure class="shot"><img src="https://static.wikitide.net/gtnhwiki/thumb/2/27/Heavily_Polluted_Area.png/250px-Heavily_Polluted_Area.png" alt="Silně znečištěná oblast" loading="lazy" referrerpolicy="no-referrer"><figcaption>Silně znečištěno. <a href="https://wiki.gtnewhorizons.com/wiki/File:Heavily_Polluted_Area.png" target="_blank" rel="noopener">Zdroj</a></figcaption></figure>
+  </div>
+  <ul>
+    <li>Znečištění je <b>po chuncích</b> – nezáleží, jestli stroje schováš do jeskyně nebo za zdi.</li>
+    <li>Když je ho v chunku moc, přelévá se do 4 sousedních. Samo pomalu mizí.</li>
+    <li>Snížíš ho lepším <b>Muffler Hatch</b>, odstraníš Pollution Scrubberem nebo multiblokem Air Filter.</li>
+    <li>Na plodiny přímo nepůsobí, ale silné znečištění promění farmland v písek.</li>
+    <li>Tip: znečišťující stroje dej kousek od farem a obydlí.</li>
+  </ul>
+</section>
+
+<!-- ================================================================ JÍDLO -->
+<section class="page" id="jidlo" data-title="Jídlo">
+  <div class="kicker">Mechaniky</div>
+  <h1>Jídlo</h1>
+  <p class="lead">Skoro všechno jídlo má sníženou výživnost a díky <b>Spice of Life</b> musíš jíst pestře – stejné jídlo pořád dokola přestane sytit.</p>
+  <figure class="shot"><img src="https://static.wikitide.net/gtnhwiki/thumb/b/b5/PamsGardens.png/340px-PamsGardens.png" alt="Pam's Gardens" loading="lazy" referrerpolicy="no-referrer" width="340" height="246"><figcaption>Pam's Gardens – nerozbíjej je hned, seber je pravým klikem. <a href="https://wiki.gtnewhorizons.com/wiki/File:PamsGardens.png" target="_blank" rel="noopener">Zdroj</a></figcaption></figure>
+  <ul>
+    <li>Nová jídla dávají body k <b>trvalému zvýšení HP</b> – vyplatí se zkoušet.</li>
+    <li><b>Gardens</b> seber (pravý klik), 3–4 si nech a zasaď, přebytky rozbij na jídlo. V crafting gridu z nich uděláš semínka.</li>
+    <li>Okopáním trávy (bez vody) padají semínka pšenice, ječmene a <b>bavlny</b> (budeš potřebovat hodně provázků).</li>
+    <li>Pole musí být do 4 bloků od vody ve stejné výšce.</li>
+    <li><b>Sója</b> je super univerzální – nahradí mléko i maso.</li>
+    <li>Chobotnice jsou snadné jídlo (calamari) a samy se respawnují.</li>
+    <li>Pazourek + klacek = nůž → misky. Se železem odemkneš hrnec (Pot) – nejuniverzálnější.</li>
+    <li>Quest na <b>Healing Axe</b> (8× každá zahrádka + drahá jídla) – sekera, která tě v ruce průběžně sytí.</li>
+  </ul>
+</section>
+
+<!-- ================================================================ SERVER -->
+<section class="page" id="server" data-title="Server a multiplayer">
+  <div class="kicker">Hrajeme spolu</div>
+  <h1>Server a multiplayer</h1>
+  <p class="lead">GTNH se nejlíp hraje v partě – hledáte žíly spolu a dělíte se o práci. Proto vybíráme server. <a href="/prihlaska">Vyplň přihlášku</a>, ať víme, co pořídit.</p>
+
+  <div class="callout bad">
+    <strong class="t">Open to LAN nestačí</strong>
+    BetterQuesting (Quest Book) <b>nepodporuje LAN</b> – společný postup v questech funguje jen na <b>dedikovaném serveru</b>. Server navíc umí běžet 24/7 s chunkloadingem a ulehčí počítači, na kterém se hraje.
+  </div>
+
+  <h2>Možnosti</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Možnost</th><th>Plusy</th><th>Mínusy</th></tr></thead>
+    <tbody>
+      <tr><td><b>Pronajatý GTNH hosting</b></td><td>Nejjednodušší, zálohy, běží pořád, často instalace na klik.</td><td>Měsíční poplatek.</td></tr>
+      <tr><td><b>Server na PC někoho z nás</b></td><td>Zdarma, plná kontrola.</td><td>Běží jen když je PC zapnuté, zpomalí hraní na tom PC, síť (port forwarding nebo Tailscale).</td></tr>
+      <tr><td><b>Linux VPS</b></td><td>Výkon, stabilita, plná kontrola, nevystavuje domácí síť.</td><td>Měsíční poplatek, potřeba umět Linux.</td></tr>
+      <tr><td><b>Oracle Cloud Free Tier</b></td><td>Zdarma a výkonné.</td><td>Složité nastavení, limity, riziko zrušení účtu.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Kolik výkonu potřebujeme</h2>
+  <div class="cards">
+    <div class="card"><div class="big">6 GB</div><p>RAM základ + <b>0,5 GB</b> na každého dalšího hráče (začátek hry), v UV+ spíš +1 GB na hráče.</p></div>
+    <div class="card"><div class="big">1 jádro</div><p>Minecraft jede hlavně na jednom vlákně – rozhoduje <b>single-thread výkon</b> CPU, ne počet jader.</p></div>
+    <div class="card"><div class="big">20 GB+</div><p>Disk, ideálně SSD. Svět na začátku 1–2 GB, každá záloha zhruba stejně.</p></div>
+  </div>
+  <p>U domácího hostování rozhoduje hlavně <b>upload</b> připojení (Mb/s ≠ MB/s!).</p>
+
+  <h2>Pro toho, kdo server spravuje</h2>
+  <ul>
+    <li>Server pack stahuj jen z <a href="https://www.gtnewhorizons.com/downloads/" target="_blank" rel="noopener">gtnewhorizons.com</a> – verzi <code>_Server_Java_17_…</code> pro Javu 17+.</li>
+    <li>Hráče přidáš příkazem <code>whitelist add Nick</code>.</li>
+    <li>Zálohy dělá ServerUtilities (nastavení v <code>serverutilities.cfg</code>) – hlídej místo na disku.</li>
+    <li>Chunkloading je v ServerUtilities ve výchozím stavu vypnutý.</li>
+    <li>Při updatu <b>nepřeskakuj hlavní verze</b> (2.8 → 2.9 → …) a vždy nejdřív zálohuj celou složku. Zachovej <code>config/JourneyMapServer</code>, jinak hráči přijdou o mapy.</li>
+    <li>Místo otevírání portů na routeru zvaž <b>Tailscale</b>.</li>
+  </ul>
+
+  <h2>Tipy pro hraní v partě</h2>
+  <ul>
+    <li>Předmět do chatu: v inventáři ikona knížky mezi helmou a postavou.</li>
+    <li><kbd>Insert</kbd> – na pár sekund vytvoří paprsek tam, kam se díváš (vidí ho hráči okolo).</li>
+    <li>Data o žilách si předáte přes <b>Prospector's Log</b>.</li>
+    <li>Waypointy sdílíš tlačítkem <b>Share</b> v JourneyMap.</li>
+    <li>Domluvte se na rolích – jeden těží a hledá žíly, druhý staví páru, třetí řeší jídlo…</li>
+  </ul>
+  <p><a class="btn" href="/prihlaska">Vyplnit přihlášku →</a></p>
+</section>
+
+<!-- ================================================================ SLOVNÍK -->
+<section class="page" id="slovnik" data-title="Slovníček zkratek">
+  <div class="kicker">Hrajeme spolu</div>
+  <h1>Slovníček zkratek</h1>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Zkratka</th><th>Význam</th></tr></thead>
+    <tbody>
+      <tr><td><b>GT / GTNH</b></td><td>GregTech / GregTech: New Horizons</td></tr>
+      <tr><td><b>EU, EU/t</b></td><td>Energy Unit, energie za tick (1 s = 20 ticků)</td></tr>
+      <tr><td><b>V, A</b></td><td>Napětí (tier) a proud (počet „balíčků“ energie)</td></tr>
+      <tr><td><b>LV, MV, HV, EV, IV…</b></td><td>Low, Medium, High, Extreme, Insane Voltage – tiery</td></tr>
+      <tr><td><b>L/t, mB</b></td><td>Litry za tick; 1 mB = 1 L, 1 kbelík = 1000 L</td></tr>
+      <tr><td><b>SB / multi</b></td><td>Singleblock stroj / multiblok</td></tr>
+      <tr><td><b>HP</b></td><td>High Pressure (parní stroje a kotle)</td></tr>
+      <tr><td><b>BBF</b></td><td>Bricked Blast Furnace (ocel ve Steam Age)</td></tr>
+      <tr><td><b>EBF</b></td><td>Electric Blast Furnace</td></tr>
+      <tr><td><b>NEI</b></td><td>Not Enough Items – vyhledávání receptů</td></tr>
+      <tr><td><b>QB</b></td><td>Quest Book</td></tr>
+      <tr><td><b>JM</b></td><td>JourneyMap</td></tr>
+      <tr><td><b>TiC / TiCon</b></td><td>Tinkers' Construct</td></tr>
+      <tr><td><b>IC2</b></td><td>IndustrialCraft 2</td></tr>
+      <tr><td><b>RC</b></td><td>Railcraft (kotle, tanky)</td></tr>
+      <tr><td><b>EIO</b></td><td>EnderIO</td></tr>
+      <tr><td><b>AE2</b></td><td>Applied Energistics 2 (EV)</td></tr>
+      <tr><td><b>TC</b></td><td>Thaumcraft</td></tr>
+      <tr><td><b>TF</b></td><td>Twilight Forest</td></tr>
+      <tr><td><b>PE</b></td><td>Polyethylen</td></tr>
+      <tr><td><b>SS</b></td><td>Stainless Steel – nerezová ocel</td></tr>
+      <tr><td><b>TPS</b></td><td>Ticks per second – výkon serveru (ideál 20)</td></tr>
+    </tbody>
+  </table></div>
+  <p>Kompletní seznam: <a href="https://wiki.gtnewhorizons.com/wiki/Acronyms_and_Nicknames" target="_blank" rel="noopener">Acronyms &amp; Nicknames na GTNH wiki</a>.</p>
+</section>
+
+    <nav class="pager" id="pager"></nav>
+  </main>
+</div>
+
+<div class="lightbox" id="lightbox"><div><img alt=""><p></p></div></div>
+
+<footer class="site">
+  Neoficiální česká wiki pro naši partu. Obsah vychází z <a href="https://wiki.gtnewhorizons.com/wiki/Main_Page" target="_blank" rel="noopener">GTNH wiki</a> (CC BY-SA 4.0), obrázky jsou z GTNH wiki a odkazují na zdroj. Není to oficiální stránka Minecraftu ani GTNH.
+</footer>
+<script src="/js/wiki.js" type="module"></script>
+</body>
+</html>

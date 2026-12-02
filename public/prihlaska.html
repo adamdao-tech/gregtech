@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Přihláška na GTNH server</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/"><img src="/favicon.svg" alt=""><span>GTNH wiki<small>pro začátečníky</small></span></a>
+  <nav class="topnav">
+    <a href="/">Wiki</a>
+    <a href="/prihlaska" class="active">Přihláška</a>
+    <a href="/admin">Admin</a>
+  </nav>
+</header>
+
+<main class="narrow">
+  <div id="formWrap">
+    <div class="hero">
+      <div class="kicker">Nábor 2026 · GT: New Horizons</div>
+      <h1>Přihláška na server</h1>
+      <p class="lead">Podle odpovědí vybereme, jaký server pořídit – kolik RAM, kdy má běžet a kolik to bude stát. Zabere to asi 3 minuty.</p>
+      <div class="facts">
+        <span class="chip">1️⃣ Přihláška</span>
+        <span class="chip">2️⃣ Pohovor</span>
+        <span class="chip">3️⃣ Přijetí</span>
+        <span class="chip">🏆 Úspěšné dokončení GTNH</span>
+      </div>
+    </div>
+
+    <form id="form" novalidate>
+      <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+      <section class="form-section">
+        <h2><span class="n">1</span>Kdo jsi</h2>
+        <div class="field" data-field="nick">
+          <label for="nick">Nick v Minecraftu <span class="req">*</span></label>
+          <input type="text" id="nick" name="nick" maxlength="16" autocomplete="off" placeholder="např. Steve_CZ">
+          <small>3–16 znaků, písmena, čísla a podtržítko. Podle nicku tě dáme na whitelist. Když ho vyplníš znovu, přihláška se aktualizuje.</small>
+        </div>
+        <div class="field" data-field="discord">
+          <label for="discord">Discord</label>
+          <input type="text" id="discord" name="discord" maxlength="40" autocomplete="off" placeholder="nepovinné">
+          <small>Hodí se, ať tě můžeme pozvat na pohovor.</small>
+        </div>
+        <div class="field" data-field="education">
+          <div class="lbl">Nejvyšší dokončené vzdělání <span class="req">*</span></div>
+          <div class="options" data-group="education" data-type="radio"></div>
+          <small>GTNH vyžaduje hodně čtení s porozuměním. Bereme to vážně. Asi.</small>
+        </div>
+      </section>
+
+      <section class="form-section">
+        <h2><span class="n">2</span>Zkušenosti</h2>
+        <div class="field" data-field="experience">
+          <div class="lbl">Jak daleko ses v GTNH dostal/a? <span class="req">*</span></div>
+          <div class="options" data-group="experience" data-type="radio"></div>
+        </div>
+        <div class="field" data-field="modded">
+          <div class="lbl">Zkušenosti s jinými modpacky <span class="req">*</span></div>
+          <div class="options" data-group="modded" data-type="radio"></div>
+        </div>
+      </section>
+
+      <section class="form-section">
+        <h2><span class="n">3</span>Kdy hraješ</h2>
+        <div class="field" data-field="hours">
+          <div class="lbl">Kolik hodin týdně zhruba zvládneš? <span class="req">*</span></div>
+          <div class="options" data-group="hours" data-type="radio"></div>
+        </div>
+        <div class="field" data-field="days">
+          <div class="lbl">Které dny hraješ nejčastěji? <span class="req">*</span></div>
+          <div class="options" data-group="days" data-type="checkbox"></div>
+        </div>
+        <div class="field" data-field="times">
+          <div class="lbl">V jakou denní dobu? <span class="req">*</span></div>
+          <div class="options" data-group="times" data-type="checkbox"></div>
+        </div>
+      </section>
+
+      <section class="form-section">
+        <h2><span class="n">4</span>Jak chceš hrát</h2>
+        <div class="field" data-field="playstyle">
+          <div class="lbl">Styl hraní <span class="req">*</span></div>
+          <div class="options" data-group="playstyle" data-type="radio"></div>
+        </div>
+        <div class="field" data-field="roles">
+          <div class="lbl">Co tě baví? <small style="display:inline">(můžeš víc)</small></div>
+          <div class="options" data-group="roles" data-type="checkbox"></div>
+        </div>
+      </section>
+
+      <section class="form-section">
+        <h2><span class="n">5</span>Server</h2>
+        <p class="help">Tady se rozhoduje, co pořídíme. Pozor: přes Open to LAN nefungují společné questy – proto řešíme dedikovaný server.</p>
+        <div class="field" data-field="hosting">
+          <div class="lbl">Jaký server bys preferoval/a? <span class="req">*</span></div>
+          <div class="options" data-group="hosting" data-type="radio"></div>
+        </div>
+        <div class="field" data-field="budget">
+          <div class="lbl">Kolik jsi ochotný/á přispět měsíčně? <span class="req">*</span></div>
+          <div class="options" data-group="budget" data-type="radio"></div>
+        </div>
+        <div class="field" data-field="alwaysOn">
+          <div class="lbl">Má server běžet 24/7? <span class="req">*</span></div>
+          <div class="options" data-group="alwaysOn" data-type="radio"></div>
+          <small>Když běží pořád, stroje vyrábí, i když nikdo nehraje.</small>
+        </div>
+        <div class="field" data-field="ram">
+          <div class="lbl">Kolik RAM má tvoje PC? <span class="req">*</span></div>
+          <div class="options" data-group="ram" data-type="radio"></div>
+          <small>Hra sama chce 4–6 GB, takže pod 16 GB bude hostování a hraní na jednom PC těžké.</small>
+        </div>
+        <div class="field" data-field="canHost">
+          <div class="lbl">Mohl/a bys server hostovat u sebe? <span class="req">*</span></div>
+          <div class="options" data-group="canHost" data-type="radio"></div>
+        </div>
+      </section>
+
+      <section class="form-section">
+        <h2><span class="n">6</span>Ještě něco?</h2>
+        <div class="field" data-field="note">
+          <label for="note">Poznámka</label>
+          <textarea id="note" name="note" maxlength="800" placeholder="Cokoliv – s kým chceš hrát, co tě láká, obavy…"></textarea>
+        </div>
+      </section>
+
+      <section class="form-section">
+        <h2><span class="n">7</span>Prohlášení</h2>
+        <div class="field" data-field="waiver">
+          <label class="waiver">
+            <input type="checkbox" name="waiver">
+            <span>
+              <b>Prohlašuji, že jsem byl/a seznámen/a s veškerými psychologickými nátlaky GT: New Horizons</b>, zejména:
+              <ul>
+                <li>cesta ke Stargate trvá v týmu zhruba 1 600 hodin,</li>
+                <li>cín se nikdy nenajde, když ho potřebuju,</li>
+                <li>noci jsou černé a gamma je vypnutá schválně,</li>
+                <li>stroje vybuchují v dešti a kotle po dolití vody,</li>
+                <li>stejné jídlo mě přestane sytit,</li>
+                <li>hra nemá křivku obtížnosti, ale útes,</li>
+                <li>a že pohovor může obsahovat otázku „kolik desek dá Forge Hammer ze 3 ingotů“.</li>
+              </ul>
+            </span>
+          </label>
+        </div>
+        <div class="field" data-field="consent">
+          <label class="waiver" style="background:var(--bg2);border-style:solid;border-color:var(--line)">
+            <input type="checkbox" name="consent">
+            <span>Souhlasím s uložením odpovědí pro organizaci serveru. Vidí je jen správci a na požádání je smažeme.</span>
+          </label>
+        </div>
+      </section>
+
+      <button class="btn" type="submit" id="submitBtn">Odeslat přihlášku</button>
+      <div class="form-msg" id="msg" role="alert"></div>
+    </form>
+  </div>
+
+  <div id="done" class="form-section success-box" hidden>
+    <div class="big">⚙️</div>
+    <h1>Přihláška odeslána!</h1>
+    <p class="lead" id="doneText">Díky. Ozveme se ohledně pohovoru.</p>
+    <p>Mezitím si projdi <a href="/#uvod">checklist prvních kroků</a> a <a href="/#instalace">nainstaluj si modpack</a>.</p>
+    <p><a class="btn ghost" href="/prihlaska" id="again">Upravit odpovědi</a></p>
+  </div>
+</main>
+
+<footer class="site">Neoficiální stránka naší party. Není to oficiální stránka Minecraftu ani GTNH.</footer>
+<script src="/js/form.js" type="module"></script>
+</body>
+</html>
