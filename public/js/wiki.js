@@ -200,9 +200,12 @@ const localIndex = pages
   .filter((p) => p.id !== "gtwiki")
   .map((p) => ({ id: p.id, title: p.dataset.title, text: norm(p.textContent) }));
 
+// shoda na začátku slova (ať „tin“ nenajde „nástroje“)
 function localHits(q) {
-  const n = norm(q);
-  return n ? localIndex.filter((x) => x.text.includes(n) || norm(x.title).includes(n)) : [];
+  const n = norm(q).trim();
+  if (!n) return [];
+  const re = new RegExp("(^|[^a-z0-9])" + n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+  return localIndex.filter((x) => re.test(x.text) || re.test(norm(x.title)));
 }
 
 // Snippet z MediaWiki – nech jen zvýraznění
