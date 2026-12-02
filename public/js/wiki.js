@@ -271,21 +271,35 @@ async function showSearch(slug, offset = 0) {
       : "") + `<h2>Na GTNH wiki</h2><p class="loading">Hledám…</p>`;
 
   try {
-    const data = await api({ action: "query", list: "search", srsearch: q, srlimit: "20", sroffset: String(offset), srprop: "snippet|wordcount" });
+    const [titleRes, prefixRes, textRes] = await Promise.all([
+      offset ? null : api({ action: "query", list: "search", srsearch: q, srwhat: "title", srlimit: "15", srprop: "", srnamespace: "0" }).catch(() => null),
+      offset ? null : api({ action: "opensearch", search: q, limit: "10", namespace: "0" }).catch(() => null),
+      api({ action: "query", list: "search", srsearch: q, srwhat: "text", srlimit: "20", sroffset: String(offset), srprop: "snippet", srnamespace: "0" }).catch(() => null),
+    ]);
     if (token !== searchToken) return;
-    const hits = data.query.search;
-    const total = data.query.searchinfo?.totalhits ?? hits.length;
-    const html = hits.length
-      ? `<p class="hint">${total} výsledků</p><ol class="results" start="${offset + 1}">${hits
-          .map(
-            (h) => `<li><a href="#wiki/${toSlug(h.title)}">${esc(h.title)}</a>
-              <p>${snippet(h.snippet)}</p></li>`
-          )
-          .join("")}</ol>` +
-        (data.continue ? `<button class="btn ghost" id="moreRes">Další výsledky</button>` : "")
-      : `<div class="callout">Na GTNH wiki nic. Zkus anglický název nebo jiné slovo.</div>`;
+    if (!titleRes && !prefixRes && !textRes) throw new Error("offline");
+
+    const titles = [...new Set([...(prefixRes?.[1] || []), ...(titleRes?.query?.search || []).map((h) => h.title)])];
+    const textHits = textRes?.query?.search || [];
+    const total = textRes?.query?.searchinfo?.totalhits ?? textHits.length;
+    let html = "";
+    if (titles.length)
+      html += `<h3>Shoda v názvu</h3><div class="title-hits">${titles
+        .map((t) => `<a class="chip" href="#wiki/${toSlug(t)}">📖 ${esc(t)}</a>`)
+        .join(" ")}</div>`;
+    if (textHits.length)
+      html += `<h3>Zmínky v článcích <span class="hint">(${total})</span></h3><ol class="results" start="${offset + 1}">${textHits
+        .map((h) => `<li><a href="#wiki/${toSlug(h.title)}">${esc(h.title)}</a><p>${snippet(h.snippet)}</p></li>`)
+        .join("")}</ol>` +
+        (textRes.continue ? `<button class="btn ghost" id="moreRes">Další výsledky</button>` : "");
+    if (!html)
+      html = `<div class="callout">Na GTNH wiki nic. Zkus anglický název nebo jiné slovo${
+        q.length < 4 ? " – krátká slova (do 3 písmen) hledá wiki v textu špatně, zkus delší, třeba „cassiterite“ místo „tin“" : ""
+      }.</div>`;
+    else if (q.length < 4 && !textHits.length)
+      html += `<p class="hint">Krátká slova (do 3 písmen) wiki v textu nehledá – zkus delší výraz.</p>`;
     box.querySelector(".loading").outerHTML = html;
-    document.getElementById("moreRes")?.addEventListener("click", () => showSearch(slug, data.continue.sroffset));
+    document.getElementById("moreRes")?.addEventListener("click", () => showSearch(slug, textRes.continue.sroffset));
   } catch {
     if (token !== searchToken) return;
     box.querySelector(".loading").outerHTML = `<div class="callout bad">GTNH wiki teď neodpovídá. Zkus to za chvíli.</div>`;
@@ -316,9 +330,10 @@ input.addEventListener("input", () => {
   sugTimer = setTimeout(async () => {
     const token = ++sugToken;
     let titles = [];
-    const [pre, full] = await Promise.all([
+    const [pre, full, txt] = await Promise.all([
       api({ action: "opensearch", search: q, limit: "8", namespace: "0" }).catch(() => null),
-      api({ action: "query", list: "search", srsearch: q, srlimit: "8", srprop: "", srnamespace: "0" }).catch(() => null),
+      api({ action: "query", list: "search", srsearch: q, srwhat: "title", srlimit: "8", srprop: "", srnamespace: "0" }).catch(() => null),
+      api({ action: "query", list: "search", srsearch: q, srwhat: "text", srlimit: "8", srprop: "", srnamespace: "0" }).catch(() => null),
     ]);
     const nq2 = q.toLowerCase();
     const fullTitles = (full?.query?.search || []).map((h) => h.title);
@@ -327,6 +342,7 @@ input.addEventListener("input", () => {
       ...(pre?.[1] || []),
       ...fullTitles.filter((t) => t.toLowerCase().includes(nq2)),
       ...fullTitles,
+      ...(txt?.query?.search || []).map((h) => h.title),
     ])].slice(0, 8);
     if (token !== sugToken) return;
     suggest.innerHTML =
