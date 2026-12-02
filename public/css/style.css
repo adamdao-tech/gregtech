@@ -356,3 +356,89 @@ input:focus, textarea:focus, select:focus { outline: 2px solid var(--bronze); ou
   .kv { grid-template-columns: 130px 1fr; }
   .bars .row { grid-template-columns: 120px 1fr 30px; }
 }
+
+/* ---------- vyhledávání + GTNH wiki ---------- */
+.search-box { position: relative; }
+.suggest {
+  position: absolute; left: 0; right: 0; top: calc(100% + 4px); z-index: 40;
+  background: var(--panel2); border: 1px solid var(--line); border-radius: 10px;
+  box-shadow: 0 12px 30px rgba(0,0,0,.45); overflow: hidden;
+}
+.suggest a { display: block; padding: .5rem .75rem; color: var(--text); text-decoration: none; font-size: .92rem; border-bottom: 1px solid var(--line); }
+.suggest a:last-child { border-bottom: 0; }
+.suggest a:hover, .suggest a.sel { background: rgba(214,145,63,.15); }
+.suggest a.all { color: var(--bronze2); font-weight: 600; }
+.big-search { display: flex; gap: .6rem; margin: 1rem 0 .4rem; }
+.big-search input { flex: 1; padding: .8rem 1rem; font-size: 1.05rem; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font-family: inherit; }
+.big-search input:focus { outline: 2px solid var(--bronze); outline-offset: 1px; }
+.hint { color: var(--muted); font-size: .9rem; }
+.loading { color: var(--muted); }
+.loading::before { content: "⚙️ "; display: inline-block; animation: spin 1.2s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.results { padding-left: 1.4rem; }
+.results li { margin: .2rem 0 1rem; }
+.results li > a { font-weight: 700; font-size: 1.05rem; }
+.results p { margin: .2rem 0 0; color: var(--muted); font-size: .92rem; }
+.results mark { background: rgba(214,145,63,.3); color: #fff; border-radius: 3px; padding: 0 .1em; }
+.more { margin-top: 2rem; }
+
+.wiki-head { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; align-items: flex-end; border-bottom: 1px solid var(--line); padding-bottom: .8rem; margin-bottom: 1rem; }
+.wiki-head h1 { margin-bottom: 0; }
+.wiki-actions { display: flex; gap: .4rem; flex-wrap: wrap; }
+.wiki-license { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
+.wiki-license a { color: var(--muted); }
+
+.wikitext { overflow-wrap: anywhere; }
+.wikitext::after { content: ""; display: block; clear: both; }
+.wikitext h2 { font-size: 1.4rem; }
+.wikitext .mw-heading { clear: none; }
+.wikitext img { max-width: 100%; height: auto; border-radius: 4px; }
+.wikitext a[data-zoom] img { cursor: zoom-in; }
+.wikitext .redlink { color: #e5867a; }
+.wikitext table { width: auto; max-width: 100%; }
+.wikitext .wikitable {
+  display: block; overflow-x: auto; border-collapse: collapse; margin: 1rem 0;
+  border: 1px solid var(--line); border-radius: 8px; font-size: .9rem;
+}
+.wikitext .wikitable th, .wikitext .wikitable td { border: 1px solid var(--line); padding: .4rem .6rem; }
+.wikitext .wikitable th { background: var(--panel2); color: var(--text); text-transform: none; letter-spacing: 0; font-size: .88rem; }
+.wikitext table:not(.wikitable) td, .wikitext table:not(.wikitable) th { border-bottom: 0; background: none; padding: .3rem .5rem; }
+.wikitext table:not(.wikitable) th { text-transform: none; letter-spacing: 0; font-size: .9rem; color: var(--text); }
+.wikitext tbody tr:nth-child(even) td { background: transparent; }
+.wikitext figure { margin: 1rem 0; }
+.wikitext figure[typeof~="mw:File/Thumb"], .wikitext figure[typeof~="mw:File/Frame"], .wikitext .thumb {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: .4rem; width: max-content; max-width: 100%;
+}
+.wikitext figure.mw-halign-right, .wikitext .tright { float: right; clear: right; margin: .3rem 0 1rem 1.2rem; }
+.wikitext figure.mw-halign-left, .wikitext .tleft { float: left; clear: left; margin: .3rem 1.2rem 1rem 0; }
+.wikitext figure.mw-halign-center { margin-left: auto; margin-right: auto; }
+.wikitext figcaption { font-size: .85rem; color: var(--muted); margin-top: .3rem; }
+.wikitext ul.gallery { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .6rem; }
+.wikitext ul.gallery li { margin: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: .4rem; width: auto !important; }
+.wikitext ul.gallery li div { width: auto !important; margin: 0 !important; }
+.wikitext .gallerytext { font-size: .82rem; color: var(--muted); }
+.wikitext .portable-infobox {
+  float: right; clear: right; width: 290px; margin: 0 0 1rem 1.5rem;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; font-size: .88rem;
+}
+.wikitext .pi-title { margin: 0; padding: .6rem .8rem; background: var(--panel2); font-size: 1.05rem; text-align: center; border: 0; }
+.wikitext .pi-image { text-align: center; padding: .6rem; }
+.wikitext .pi-header { margin: 0; padding: .4rem .8rem; background: #232a32; font-size: .85rem; color: var(--bronze2); border: 0; }
+.wikitext .pi-data { display: grid; grid-template-columns: 42% 1fr; gap: .5rem; padding: .35rem .8rem; border-top: 1px solid var(--line); }
+.wikitext .pi-data-label { margin: 0; font-size: .85rem; color: var(--muted); }
+.wikitext .pi-data-value ul { margin: 0; padding-left: 1rem; }
+.wikitext .pi-collapse-closed > :not(.pi-header) { display: grid; }
+.wikitext .toc, .wikitext #w-toc {
+  display: inline-block; background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+  padding: .7rem 1rem; margin: .5rem 0 1rem; font-size: .9rem;
+}
+.wikitext .toc ul { list-style: none; padding-left: .9rem; margin: .2rem 0; }
+.wikitext .toc > ul { padding-left: 0; }
+.wikitext .toctitle h2 { font-size: 1rem; border: 0; margin: 0 0 .3rem; padding: 0; }
+.wikitext .tocnumber { color: var(--muted); margin-right: .3rem; }
+.wikitext pre { background: #0a0c0e; border: 1px solid var(--line); border-radius: 8px; padding: .8rem; overflow-x: auto; }
+.wikitext blockquote { border-left: 3px solid var(--bronze); margin: 1rem 0; padding: .2rem 1rem; color: #cfd5db; }
+.wikitext .mw-empty-elt { display: none; }
+@media (max-width: 700px) {
+  .wikitext .portable-infobox, .wikitext figure.mw-halign-right, .wikitext figure.mw-halign-left { float: none; width: 100%; margin: 1rem 0; }
+}

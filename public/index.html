@@ -21,7 +21,7 @@
 
 <div class="layout">
   <aside class="sidebar" id="sidebar">
-    <input class="search" id="search" type="search" placeholder="Hledat ve wiki…" aria-label="Hledat">
+    <div class="search-box"><input class="search" id="search" type="search" placeholder="Hledat… (i v GTNH wiki)" aria-label="Hledat" autocomplete="off"><div class="suggest" id="suggest" hidden></div></div>
     <div class="nav-group">Začínáme</div>
     <a class="nav" href="#uvod"><span class="dot" style="background:#d6913f"></span>Úvod a první kroky</a>
     <a class="nav" href="#instalace"><span class="dot" style="background:#d6913f"></span>Instalace</a>
@@ -39,9 +39,11 @@
     <a class="nav" href="#elektrina"><span class="dot" style="background:#5aa9e6"></span>Elektřina a výbuchy</a>
     <a class="nav" href="#znecisteni"><span class="dot" style="background:#5aa9e6"></span>Znečištění</a>
     <a class="nav" href="#jidlo"><span class="dot" style="background:#5aa9e6"></span>Jídlo</a>
-    <div class="nav-group">Hrajeme spolu</div>
-    <a class="nav" href="#server"><span class="dot" style="background:#5fbf77"></span>Server a multiplayer</a>
-    <a class="nav" href="#slovnik"><span class="dot" style="background:#5fbf77"></span>Slovníček zkratek</a>
+    <a class="nav" href="#slovnik"><span class="dot" style="background:#5aa9e6"></span>Slovníček zkratek</a>
+    <div class="nav-group">Oficiální GTNH wiki</div>
+    <a class="nav" href="#hledat" data-route="hledat"><span class="dot" style="background:#5fbf77"></span>🔎 Hledat v GTNH wiki</a>
+    <a class="nav" href="#wiki/Main_Page" data-route="wiki"><span class="dot" style="background:#5fbf77"></span>📚 Procházet celou wiki</a>
+    <div class="nav-group">Server</div>
     <a class="nav" href="/prihlaska"><span class="dot" style="background:#f0b465"></span>→ Vyplnit přihlášku</a>
   </aside>
 
@@ -90,7 +92,7 @@
     <a class="card" href="#instalace"><h4>💾 Instalace</h4><p>Prism, Java 25, paměť a první spuštění.</p></a>
     <a class="card" href="#prvni-dny"><h4>🌙 První dny</h4><p>Jak přežít tmu, hlad a najít místo na základnu.</p></a>
     <a class="card" href="#tiery"><h4>📈 Tiery</h4><p>Od Stone Age po MAX – kde zrovna jsi.</p></a>
-    <a class="card" href="#server"><h4>🖥️ Server</h4><p>Proč LAN nestačí a co potřebujeme.</p></a>
+    <a class="card" href="#hledat"><h4>🔎 Celá GTNH wiki</h4><p>Hledej a čti stovky článků přímo tady.</p></a>
   </div>
 
   <h2>Co GTNH je a není</h2>
@@ -144,6 +146,7 @@
     <strong class="t">Slabší PC?</strong>
     Nejvíc pomůže právě Java 25. Dál pomůže snížit render distance, nedávat zbytečně víc než ~6 GB RAM a zvážit, aby server běžel na jiném počítači než hra.
   </div>
+  <p class="more"><a class="btn ghost" href="#wiki/Installing_and_Migrating">📖 Podrobně na GTNH wiki (anglicky) →</a></p>
 </section>
 
 <!-- ================================================================ PRVNÍ DNY -->
@@ -188,6 +191,7 @@
 
   <h2>Úložiště</h2>
   <p>Věcí je strašně moc. Udělej si truhly hned a pořádek drž od začátku. Po prvních GT nástrojích přijdou JABBA barely a Storage Drawers, na cesty <b>Forestry batohy</b> (Digger's, Miner's, Forester's, Hunter's).</p>
+  <p class="more"><a class="btn ghost" href="#wiki/Beginner_Tips">📖 Podrobně na GTNH wiki (anglicky) →</a></p>
 </section>
 
 <!-- ================================================================ OVLÁDÁNÍ -->
@@ -224,7 +228,7 @@
     <li><b>Mince šetři</b> – později za ně koupíš věci v kapitole „Coins, Coins, Coins“.</li>
     <li>„Choice Reward“ = vybíráš jednu odměnu. Jinak dostaneš všechno.</li>
     <li><b>Crafting Task</b> se počítá jen z věcí vyrobených až po odemčení questu – proto se drž questů pečlivě.</li>
-    <li>Questy se dají sdílet v partě – ale <b>jen na dedikovaném serveru</b>, ne přes LAN (víc v sekci <a href="#server">Server</a>).</li>
+    <li>Questy se dají sdílet v partě – ale <b>jen na dedikovaném serveru</b>, ne přes Open to LAN.</li>
   </ul>
   <div class="clear"></div>
 
@@ -237,6 +241,7 @@
     <li>Vytěžené žíly označíš klávesou <kbd>Delete</kbd> (křížek). Waypointy sdílíš tlačítkem <b>Share</b>.</li>
   </ul>
   <figure class="shot"><img src="https://static.wikitide.net/gtnhwiki/thumb/c/c0/IGI_ore_chunk.png/250px-IGI_ore_chunk.png" alt="Upozornění na chunk s žílou" loading="lazy" referrerpolicy="no-referrer" width="250" height="36"><figcaption>Tenhle text vlevo nahoře znamená, že stojíš v chunku s žílou. <a href="https://wiki.gtnewhorizons.com/wiki/File:IGI_ore_chunk.png" target="_blank" rel="noopener">Zdroj</a></figcaption></figure>
+  <p class="more"><a class="btn ghost" href="#wiki/NEI">📖 Podrobně na GTNH wiki (anglicky) →</a></p>
 </section>
 
 <!-- ================================================================ TIPY -->
@@ -295,6 +300,7 @@
     <strong class="t">Pro nás je zatím důležité Stone → MV</strong>
     Tahle wiki se soustředí na začátek. Pro vyšší tiery koukni na <a href="https://wiki.gtnewhorizons.com/wiki/Main_Page" target="_blank" rel="noopener">oficiální GTNH wiki</a> – každý tier tam má vlastního průvodce.
   </div>
+  <p class="more"><a class="btn ghost" href="#wiki/Tier">📖 Podrobně na GTNH wiki (anglicky) →</a></p>
 </section>
 
 <!-- ================================================================ STONE -->
@@ -357,6 +363,7 @@
 
   <h2>Bronz</h2>
   <p>Slitina <b>3 mědi : 1 cínu</b>. Prach smícháš v crafting gridu, nebo slitinu uděláš ve Smeltery. S bronzem postavíš <b>Coal Boiler</b> a jsi ve Steam Age.</p>
+  <p class="more"><a class="btn ghost" href="#wiki/Stone_Age">📖 Podrobně na GTNH wiki (anglicky) →</a></p>
 </section>
 
 <!-- ================================================================ STEAM -->
@@ -414,6 +421,7 @@
   <figure class="shot float-right"><img src="https://static.wikitide.net/gtnhwiki/thumb/d/de/BBF.png/248px-BBF.png" alt="Bricked Blast Furnace" loading="lazy" referrerpolicy="no-referrer" width="248" height="248"><figcaption><a href="https://wiki.gtnewhorizons.com/wiki/File:BBF.png" target="_blank" rel="noopener">Zdroj: GTNH wiki</a></figcaption></figure>
   <p>Ze železa a uhlí dělá <b>ocel</b>. Je pomalá – když ti ocel dochází, postav jich víc (můžou sdílet stěny). Pozor, hodně znečišťuje. S ocelí přijde Obzinite → Tinkers' Tool Forge s <b>Lumberaxe</b> (pokácí celý strom) a <b>Hammerem</b> (těží 3×3).</p>
   <div class="clear"></div>
+  <p class="more"><a class="btn ghost" href="#wiki/Steam_Age">📖 Podrobně na GTNH wiki (anglicky) →</a></p>
 </section>
 
 <!-- ================================================================ LV -->
@@ -451,6 +459,7 @@
   <h2>Pára v LV nekončí</h2>
   <p>LV umožní plně automatizovat páru: Crop Manager + bonsaje na dřevo, Railcraft kotle zlevní. Olovo z Twilight Forest → <b>Potin</b> trubky s mnohem větší propustností.</p>
   <p>Detaily k elektřině, kabelům a výbuchům najdeš v sekci <a href="#elektrina">Elektřina a výbuchy</a>.</p>
+  <p class="more"><a class="btn ghost" href="#wiki/Low_Voltage_(LV)">📖 Podrobně na GTNH wiki (anglicky) →</a></p>
 </section>
 
 <!-- ================================================================ MV -->
@@ -489,6 +498,7 @@
     <strong class="t">„Tahle hra nemá křivku obtížnosti, má útes.“</strong>
     HV nebude jednodušší. Počítej s tím, že první HV obvody budeš chvíli vymýšlet – to je normální.
   </div>
+  <p class="more"><a class="btn ghost" href="#wiki/Medium_Voltage_(MV)">📖 Podrobně na GTNH wiki (anglicky) →</a></p>
 </section>
 
 <!-- ================================================================ DÁL -->
@@ -536,6 +546,7 @@
 
   <h2>Jiné mody</h2>
   <p>GT kabely napájí stroje skoro ze všech modů (IC2, EnderIO, Forestry, Railcraft…). Na síti musí být aspoň jeden GT stroj (stačí Machine Hull). IC2 generátor → GT přes transformátor ve step-down režimu.</p>
+  <p class="more"><a class="btn ghost" href="#wiki/Electricity">📖 Podrobně na GTNH wiki (anglicky) →</a></p>
 </section>
 
 <!-- ================================================================ ZNEČIŠTĚNÍ -->
@@ -554,6 +565,7 @@
     <li>Na plodiny přímo nepůsobí, ale silné znečištění promění farmland v písek.</li>
     <li>Tip: znečišťující stroje dej kousek od farem a obydlí.</li>
   </ul>
+  <p class="more"><a class="btn ghost" href="#wiki/Pollution">📖 Podrobně na GTNH wiki (anglicky) →</a></p>
 </section>
 
 <!-- ================================================================ JÍDLO -->
@@ -572,57 +584,7 @@
     <li>Pazourek + klacek = nůž → misky. Se železem odemkneš hrnec (Pot) – nejuniverzálnější.</li>
     <li>Quest na <b>Healing Axe</b> (8× každá zahrádka + drahá jídla) – sekera, která tě v ruce průběžně sytí.</li>
   </ul>
-</section>
-
-<!-- ================================================================ SERVER -->
-<section class="page" id="server" data-title="Server a multiplayer">
-  <div class="kicker">Hrajeme spolu</div>
-  <h1>Server a multiplayer</h1>
-  <p class="lead">GTNH se nejlíp hraje v partě – hledáte žíly spolu a dělíte se o práci. Proto vybíráme server. <a href="/prihlaska">Vyplň přihlášku</a>, ať víme, co pořídit.</p>
-
-  <div class="callout bad">
-    <strong class="t">Open to LAN nestačí</strong>
-    BetterQuesting (Quest Book) <b>nepodporuje LAN</b> – společný postup v questech funguje jen na <b>dedikovaném serveru</b>. Server navíc umí běžet 24/7 s chunkloadingem a ulehčí počítači, na kterém se hraje.
-  </div>
-
-  <h2>Možnosti</h2>
-  <div class="table-wrap"><table>
-    <thead><tr><th>Možnost</th><th>Plusy</th><th>Mínusy</th></tr></thead>
-    <tbody>
-      <tr><td><b>Pronajatý GTNH hosting</b></td><td>Nejjednodušší, zálohy, běží pořád, často instalace na klik.</td><td>Měsíční poplatek.</td></tr>
-      <tr><td><b>Server na PC někoho z nás</b></td><td>Zdarma, plná kontrola.</td><td>Běží jen když je PC zapnuté, zpomalí hraní na tom PC, síť (port forwarding nebo Tailscale).</td></tr>
-      <tr><td><b>Linux VPS</b></td><td>Výkon, stabilita, plná kontrola, nevystavuje domácí síť.</td><td>Měsíční poplatek, potřeba umět Linux.</td></tr>
-      <tr><td><b>Oracle Cloud Free Tier</b></td><td>Zdarma a výkonné.</td><td>Složité nastavení, limity, riziko zrušení účtu.</td></tr>
-    </tbody>
-  </table></div>
-
-  <h2>Kolik výkonu potřebujeme</h2>
-  <div class="cards">
-    <div class="card"><div class="big">6 GB</div><p>RAM základ + <b>0,5 GB</b> na každého dalšího hráče (začátek hry), v UV+ spíš +1 GB na hráče.</p></div>
-    <div class="card"><div class="big">1 jádro</div><p>Minecraft jede hlavně na jednom vlákně – rozhoduje <b>single-thread výkon</b> CPU, ne počet jader.</p></div>
-    <div class="card"><div class="big">20 GB+</div><p>Disk, ideálně SSD. Svět na začátku 1–2 GB, každá záloha zhruba stejně.</p></div>
-  </div>
-  <p>U domácího hostování rozhoduje hlavně <b>upload</b> připojení (Mb/s ≠ MB/s!).</p>
-
-  <h2>Pro toho, kdo server spravuje</h2>
-  <ul>
-    <li>Server pack stahuj jen z <a href="https://www.gtnewhorizons.com/downloads/" target="_blank" rel="noopener">gtnewhorizons.com</a> – verzi <code>_Server_Java_17_…</code> pro Javu 17+.</li>
-    <li>Hráče přidáš příkazem <code>whitelist add Nick</code>.</li>
-    <li>Zálohy dělá ServerUtilities (nastavení v <code>serverutilities.cfg</code>) – hlídej místo na disku.</li>
-    <li>Chunkloading je v ServerUtilities ve výchozím stavu vypnutý.</li>
-    <li>Při updatu <b>nepřeskakuj hlavní verze</b> (2.8 → 2.9 → …) a vždy nejdřív zálohuj celou složku. Zachovej <code>config/JourneyMapServer</code>, jinak hráči přijdou o mapy.</li>
-    <li>Místo otevírání portů na routeru zvaž <b>Tailscale</b>.</li>
-  </ul>
-
-  <h2>Tipy pro hraní v partě</h2>
-  <ul>
-    <li>Předmět do chatu: v inventáři ikona knížky mezi helmou a postavou.</li>
-    <li><kbd>Insert</kbd> – na pár sekund vytvoří paprsek tam, kam se díváš (vidí ho hráči okolo).</li>
-    <li>Data o žilách si předáte přes <b>Prospector's Log</b>.</li>
-    <li>Waypointy sdílíš tlačítkem <b>Share</b> v JourneyMap.</li>
-    <li>Domluvte se na rolích – jeden těží a hledá žíly, druhý staví páru, třetí řeší jídlo…</li>
-  </ul>
-  <p><a class="btn" href="/prihlaska">Vyplnit přihlášku →</a></p>
+  <p class="more"><a class="btn ghost" href="#wiki/Food">📖 Podrobně na GTNH wiki (anglicky) →</a></p>
 </section>
 
 <!-- ================================================================ SLOVNÍK -->
@@ -657,6 +619,11 @@
     </tbody>
   </table></div>
   <p>Kompletní seznam: <a href="https://wiki.gtnewhorizons.com/wiki/Acronyms_and_Nicknames" target="_blank" rel="noopener">Acronyms &amp; Nicknames na GTNH wiki</a>.</p>
+</section>
+
+<!-- ================================================================ GTNH WIKI -->
+<section class="page" id="gtwiki" data-title="GTNH wiki">
+  <div id="gtwikiBody"></div>
 </section>
 
     <nav class="pager" id="pager"></nav>
