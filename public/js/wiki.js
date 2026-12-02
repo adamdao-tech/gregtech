@@ -212,6 +212,8 @@ function localHits(q) {
 function snippet(html) {
   const d = new DOMParser().parseFromString(html || "", "text/html").body;
   let out = "";
+  const strip = (t) => t.replace(/<\/?[a-z][^>]*>/gi, " ").replace(/'{2,}/g, "");
+  d.childNodes.forEach((n) => n.nodeType === 3 && (n.textContent = strip(n.textContent)));
   d.childNodes.forEach((n) => {
     if (n.nodeType === 3) out += esc(n.textContent);
     else if (n.classList?.contains("searchmatch")) out += `<mark>${esc(n.textContent)}</mark>`;
