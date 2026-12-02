@@ -42,8 +42,6 @@ function collect() {
     hosting: one("hosting"),
     budget: one("budget"),
     alwaysOn: one("alwaysOn"),
-    ram: one("ram"),
-    canHost: one("canHost"),
     note: (fd.get("note") || "").trim(),
     waiver: !!fd.get("waiver"),
     consent: !!fd.get("consent"),
@@ -53,7 +51,7 @@ function collect() {
 function localErrors(d) {
   const e = [];
   if (!/^[A-Za-z0-9_]{3,16}$/.test(d.nick)) e.push("nick");
-  for (const k of ["education", "experience", "modded", "hours", "playstyle", "hosting", "budget", "alwaysOn", "ram", "canHost"])
+  for (const k of ["education", "experience", "modded", "hours", "playstyle", "hosting", "budget", "alwaysOn"])
     if (!d[k]) e.push(k);
   if (!d.days.length) e.push("days");
   if (!d.times.length) e.push("times");

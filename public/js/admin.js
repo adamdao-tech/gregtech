@@ -84,26 +84,21 @@ function recommendation() {
   const host = count(pool, "hosting");
   const always = count(pool, "alwaysOn");
   const wants247 = (always.yes || 0) > (always.no || 0);
-  const hosters = pool.filter((i) => i.data.canHost === "yes");
-  const strongHosters = hosters.filter((i) => ["32", "64"].includes(i.data.ram));
   const topHost = Object.entries(host).filter(([k]) => k !== "any").sort((a, b) => b[1] - a[1])[0];
 
   let verdict, why = [];
   if (wants247 && budget >= 150) {
     verdict = "Pronajatý GTNH hosting";
     why.push("většina chce, aby server běžel 24/7", `rozpočet dohromady až ~${budget} Kč/měsíc`);
-  } else if (strongHosters.length && !wants247) {
-    verdict = `Self-host na PC (${strongHosters.map((h) => esc(h.data.nick)).join(", ")})`;
-    why.push("někdo má dost RAM a nabízí hostování", "24/7 provoz není priorita", "připojení přes Tailscale místo port forwardu");
   } else if (budget >= 100) {
     verdict = wants247 ? "Levnější hosting nebo Linux VPS" : "Linux VPS nebo levnější hosting";
     why.push(`rozpočet ~${budget} Kč/měsíc`);
-  } else if (hosters.length) {
-    verdict = `Self-host u ${hosters.map((h) => esc(h.data.nick)).join(", ")}`;
-    why.push("malý rozpočet, ale někdo může hostovat");
+  } else if (topHost && topHost[0] === "selfhost") {
+    verdict = "Server na PC někoho z party";
+    why.push("malý rozpočet a většina chce hostovat u sebe", "připojení přes Tailscale místo port forwardu");
   } else {
-    verdict = "Nejdřív se domluvit – nikdo nehostuje a rozpočet je malý";
-    why.push("zvažte Oracle Cloud Free Tier (složitější nastavení)");
+    verdict = "Nejdřív se domluvit – rozpočet je malý";
+    why.push("zvažte server na PC někoho z party nebo Oracle Cloud Free Tier (složitější nastavení)");
   }
   if (topHost) why.push(`nejvíc hlasů: ${label("hosting", topHost[0])} (${topHost[1]}×)`);
 
@@ -167,7 +162,6 @@ function render() {
     ["Na pohovor", st("interview") + st("scheduled")],
     ["Rozpočet (max/měs.)", `${budget} Kč`],
     ["Chce 24/7", count(act, "alwaysOn").yes || 0],
-    ["Může hostovat", act.filter((i) => i.data.canHost === "yes").length],
   ]
     .map(([k, v]) => `<div class="stat"><div class="v">${v}</div><div class="k">${k}</div></div>`)
     .join("");
@@ -234,8 +228,6 @@ function card(i) {
         <dt>Server</dt><dd>${esc(label("hosting", d.hosting))}</dd>
         <dt>Rozpočet</dt><dd>${esc(label("budget", d.budget))}</dd>
         <dt>24/7</dt><dd>${esc(label("alwaysOn", d.alwaysOn))}</dd>
-        <dt>RAM v PC</dt><dd>${esc(label("ram", d.ram))}</dd>
-        <dt>Může hostovat</dt><dd>${esc(label("canHost", d.canHost))}</dd>
         <dt>Waiver</dt><dd>${d.waiver ? "✅ podepsán" : "❌"}</dd>
         <dt>Poznámka</dt><dd>${esc(d.note || "–")}</dd>
         <dt>Aktualizováno</dt><dd>${fmt(i.updated_at)}</dd>
@@ -305,7 +297,7 @@ $("list").addEventListener("click", async (e) => {
 });
 
 $("csvBtn").addEventListener("click", () => {
-  const cols = ["nick", "discord", "education", "experience", "modded", "hours", "days", "times", "playstyle", "roles", "hosting", "budget", "alwaysOn", "ram", "canHost", "note"];
+  const cols = ["nick", "discord", "education", "experience", "modded", "hours", "days", "times", "playstyle", "roles", "hosting", "budget", "alwaysOn", "note"];
   const cell = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
   const rows = [
     [...cols, "status", "interview_at", "notes", "created_at"].map(cell).join(";"),

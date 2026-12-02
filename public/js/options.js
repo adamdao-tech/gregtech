@@ -62,18 +62,6 @@ export const OPTIONS = {
     ["no", "Stačí, když někdo hraje"],
     ["any", "Je mi to jedno"],
   ],
-  ram: [
-    ["8", "8 GB"],
-    ["16", "16 GB"],
-    ["32", "32 GB"],
-    ["64", "64 GB a víc"],
-    ["unknown", "Nevím"],
-  ],
-  canHost: [
-    ["yes", "Ano, klidně na svém PC"],
-    ["maybe", "Možná, když bude potřeba"],
-    ["no", "Ne"],
-  ],
   education: [
     ["zakladni", "Základní"],
     ["vyucen", "Vyučen/a"],

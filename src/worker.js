@@ -156,15 +156,13 @@ function validate(body) {
     hosting: pick(body.hosting, "hosting"),
     budget: pick(body.budget, "budget"),
     alwaysOn: pick(body.alwaysOn, "alwaysOn"),
-    ram: pick(body.ram, "ram"),
-    canHost: pick(body.canHost, "canHost"),
     education: pick(body.education, "education"),
     waiver: body.waiver === true,
     consent: body.consent === true,
     note: text(body.note, 800),
   };
   if (!/^[A-Za-z0-9_]{3,16}$/.test(d.nick)) errors.push("nick");
-  for (const k of ["experience", "modded", "hours", "playstyle", "hosting", "budget", "alwaysOn", "ram", "canHost", "education"])
+  for (const k of ["experience", "modded", "hours", "playstyle", "hosting", "budget", "alwaysOn", "education"])
     if (!d[k]) errors.push(k);
   if (!d.days.length) errors.push("days");
   if (!d.times.length) errors.push("times");
